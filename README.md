@@ -9,7 +9,13 @@
 [![Dashboard](https://img.shields.io/badge/BI%20Dashboard-3--Page%20Interactive%20HTML-0077BB?style=for-the-badge&logo=html5&logoColor=white)](./rapido_july2025_dashboard.html)
 [![Workflow](https://img.shields.io/badge/Built%20On-100%25%20Mobile%20Workflow-009988?style=for-the-badge)](#)
 
-![Dashboard](images/dashboard.png)
+<table>
+  <tr>
+    <td align="center"><b>1. Operations Overview</b><br><img src="images/dashboard-overview.jpg" alt="Operations Overview" width="280"/></td>
+    <td align="center"><b>2. Hotspots &amp; TAT Friction</b><br><img src="images/dashboard-hotspots.jpg" alt="Hotspots & TAT Friction" width="280"/></td>
+    <td align="center"><b>3. GMV Scenarios &amp; Economics</b><br><img src="images/dashboard-economics.jpg" alt="GMV Scenarios & Economics" width="280"/></td>
+  </tr>
+</table>
 
 </div>
 
