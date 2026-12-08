@@ -303,7 +303,7 @@
             </span>
             <div class="leading-tight">
               <div class="text-xs font-bold">3. GMV &amp; Economics</div>
-              <div class="text-[10px] opacity-75 hidden sm:block">Recovery &amp; Pareto</div>
+              <div class="text-[10px] opacity-75 hidden sm:block">Scenarios &amp; Shuffle</div>
             </div>
           </button>
 
@@ -328,7 +328,7 @@
               Operations Overview, July 2025
             </h1>
             <p id="pageHeroSubtitle" class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-              Monitor ride completion health, diagnose 17.86% funnel leakage, and track recoverable GMV.
+              Monitor ride completion health, diagnose 17.86% funnel leakage, and model GMV scenarios.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -378,7 +378,7 @@
             </div>
             <div class="fin-subcard p-3">
               <div class="font-bold mb-1">6. Actor &amp; TAT Root-Cause Inference</div>
-              <p class="text-[var(--text-muted)] leading-relaxed">Cancellations lack free-text notes; attribution combines actor flags, TAT quantiles &amp; Pareto curves.</p>
+              <p class="text-[var(--text-muted)] leading-relaxed">Cancellations lack free-text notes; attribution combines actor flags, TAT quantiles &amp; permutation shuffle checks.</p>
             </div>
           </div>
         </div>
@@ -636,7 +636,7 @@
                       <td id="tbl-inc-pct" class="py-3 px-3">6.00%</td>
                       <td id="tbl-inc-gmv" class="py-3 px-3 font-bold text-red-600">₹2,51,906</td>
                       <td class="py-3 px-3">0.06%</td>
-                      <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-red-600"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>61% Preventable</span></td>
+                      <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-red-600"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>61% Ops/Dispatch-Linked</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -653,7 +653,7 @@
           <!-- Top 4 KPI Cards (Finexy 4-up style with valid IDs for live filtering) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="fin-hero-orange p-5">
-              <div class="text-xs font-bold text-[#141416]/85">Preventable Incomplete Trips</div>
+              <div class="text-xs font-bold text-[#141416]/85">Ops/Dispatch-Linked Incomplete</div>
               <div id="p2-hero-prev" class="text-3xl font-extrabold text-[#141416] mt-2">1,098 trips</div>
               <div class="text-xs font-semibold text-[#141416]/85 mt-1.5">61.0% of incomplete · ₹1.55L GMV</div>
             </div>
@@ -713,7 +713,7 @@
               <div class="mb-3">
                 <h2 class="text-sm font-extrabold">Root Causes of 1,800 Mid-Trip Incomplete Rides</h2>
                 <p class="text-xs text-[var(--text-muted)] mt-0.5">
-                  Yellow bars highlight controllable technical &amp; dispatch drops (1,098 trips)
+                  Yellow bars highlight operational / dispatch-linked incomplete reasons (1,098 trips)
                 </p>
               </div>
               <div class="chart-box">
@@ -757,9 +757,9 @@
           <!-- Interactive Recovery Simulator Strip -->
           <div class="fin-card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F9C935] text-[#141416]">GMV Recovery Simulator</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F9C935] text-[#141416]">GMV Scenario Simulator (Stated Assumptions)</span>
               <p class="text-xs text-[var(--text-muted)] mt-1">
-                Addressable Operational Pool: <strong id="p3-pool-text" class="text-[var(--text-main)]">₹5,04,923.09 / mo</strong>
+                Assumed Scenario Pool: <strong id="p3-pool-text" class="text-[var(--text-main)]">₹5,04,923.09 / mo</strong>
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -778,7 +778,7 @@
           <!-- Top 4 Unit-Economics KPIs -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="fin-hero-orange p-5">
-              <div class="text-xs font-bold text-[#141416]/85">Projected Monthly GMV Recovery</div>
+              <div class="text-xs font-bold text-[#141416]/85">Modeled Monthly GMV (Assumed)</div>
               <div id="p3-rec-mo" class="text-3xl font-extrabold text-[#141416] mt-2">₹1.26L</div>
               <div id="p3-rec-yr" class="text-xs font-semibold text-[#141416]/85 mt-1.5">₹15.15L annualized upside</div>
             </div>
@@ -790,9 +790,9 @@
             </div>
 
             <div class="fin-card p-5">
-              <div class="text-xs font-semibold text-[var(--text-muted)]">Top 20% Cohort Concentration</div>
-              <div class="text-3xl font-extrabold mt-2">92.2% / 43.9%</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1.5">Rider cancels / Driver cancels</div>
+              <div class="text-xs font-semibold text-[var(--text-muted)]">Driver Top-20% vs. Random Shuffle</div>
+              <div class="text-3xl font-extrabold mt-2">43.85% vs. ~44%</div>
+              <div class="text-xs text-[var(--text-muted)] mt-1.5">No driver concentration signal (matches chance)</div>
             </div>
 
             <div class="fin-card p-5">
@@ -805,9 +805,9 @@
           <!-- Middle Row: Pareto Concentration Curve + Fare-per-KM Curve -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="fin-card p-5 lg:col-span-6">
-              <h2 class="text-sm font-extrabold">Pareto Concentration: Repeat-Cancelling Drivers &amp; Riders</h2>
+              <h2 class="text-sm font-extrabold">Driver Cancellation Distribution (Permutation Shuffle Check)</h2>
               <p class="text-xs text-[var(--text-muted)] mb-3">
-                Top 20% of drivers (180 of 900) drive 43.85% of driver cancels; 78.1% of riders never cancel
+                Top 20% of drivers (180 of 900) account for 43.85% of driver cancels vs. ~44% random shuffle baseline (no concentration signal)
               </p>
               <div class="chart-box">
                 <canvas id="chartParetoFinexy"></canvas>
@@ -842,7 +842,7 @@
                   <td class="py-3 px-3 font-extrabold whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#F9C935] text-[#141416]">P1 · Supply</span></td>
                   <td class="py-3 px-3 font-bold">Driver Cancellations (1,446 rides)</td>
                   <td class="py-3 px-3 font-extrabold">₹2,01,709</td>
-                  <td class="py-3 px-3">Commitment scoring on top-quintile cancelling drivers (43.9% of driver cancels), upfront drop previews, and auto-reassignment when V_TAT stalls.</td>
+                  <td class="py-3 px-3">Platform-wide acceptance-to-pickup dispatch controls (43.85% top-20% share matches ~44% random baseline), upfront drop previews, and auto-reassignment when V_TAT stalls.</td>
                 </tr>
                 <tr>
                   <td class="py-3 px-3 font-extrabold whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#141416] text-[#F9C935]">P2 · Rider UX</span></td>
@@ -852,7 +852,7 @@
                 </tr>
                 <tr>
                   <td class="py-3 px-3 font-extrabold text-emerald-600 whitespace-nowrap">P3 · Reliability</td>
-                  <td class="py-3 px-3 font-bold">Preventable Incomplete (1,098 rides)</td>
+                  <td class="py-3 px-3 font-bold">Ops/Dispatch-Linked Incomplete (1,098 rides)</td>
                   <td class="py-3 px-3 font-extrabold">₹1,54,987</td>
                   <td class="py-3 px-3">Offline trip-state caching (380 network drops), mandatory arrival PIN/OTP verification (356 no-shows), and auto-escalation for late drivers (362).</td>
                 </tr>
@@ -893,15 +893,15 @@
     const PAGE_META = {
       page1: {
         title: 'Operations Overview, July 2025',
-        sub: 'Monitor ride completion health, diagnose 17.86% funnel leakage, and track recoverable GMV.'
+        sub: 'Monitor ride completion health, diagnose 17.86% funnel leakage, and model GMV scenarios.'
       },
       page2: {
         title: 'Operational Hotspots & TAT Friction',
         sub: 'Inspect hub-level failure parity, turnaround times (V_TAT / C_TAT), and incomplete trip root causes.'
       },
       page3: {
-        title: 'GMV Recovery & Unit Economics',
-        sub: 'Simulate recoverable GMV tiers, cohort Pareto concentration, and distance-band fare consistency.'
+        title: 'GMV Scenarios & Unit Economics',
+        sub: 'Model GMV scenarios under stated assumptions, shuffle-validated driver distribution, and distance-band fare consistency.'
       }
     };
 
@@ -1334,7 +1334,8 @@
           labels: ['0%', '10%', '20%', '40%', '60%', '80%', '100%'],
           datasets: [
             { label: 'Customers (Top 20% = 92.2%)', data: [0, 51.16, 92.24, 100, 100, 100, 100], borderColor: '#EAB308', pointBackgroundColor: '#141416', borderWidth: 2.5, tension: 0.25 },
-            { label: 'Drivers (Top 20% = 43.9%)', data: [0, 25.59, 43.85, 70.1, 88.5, 98.8, 100], borderColor: '#141416', borderWidth: 2.5, tension: 0.25 }
+            { label: 'Observed Drivers (Top 20% = 43.85%)', data: [0, 25.59, 43.85, 70.1, 88.5, 98.8, 100], borderColor: '#141416', borderWidth: 2.5, tension: 0.25 },
+            { label: 'Random Shuffle Baseline (Top 20% ≈ 44%)', data: [0, 25.6, 44.0, 70.2, 88.6, 98.8, 100], borderColor: '#6B7280', borderDash: [6, 4], borderWidth: 2, tension: 0.25 }
           ]
         },
         options: {
