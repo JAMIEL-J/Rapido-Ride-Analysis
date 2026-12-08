@@ -1,0 +1,35 @@
+{
+  "raw_rows": 30000,
+  "raw_cols": 25,
+  "clean_rows": 30000,
+  "clean_cols": 37,
+  "memory_mb_before": 23.0,
+  "memory_mb_after": 9.034,
+  "memory_reduction_pct": 60.7,
+  "date_range": [
+    "2025-07-01 00:06:00",
+    "2025-07-31 23:59:00"
+  ],
+  "non_july_rows": 0,
+  "exact_duplicates": 0,
+  "duplicate_booking_ids": 0,
+  "logical_duplicates": 0,
+  "rapid_rebookings_5m": 14,
+  "status_flag_mismatches": 0,
+  "cross_city_short_distance_rows": 23928,
+  "vehicle_image_mismatches": 14907,
+  "hard_errors_removed": 0,
+  "fare_per_km_outliers_flagged": 1457,
+  "speed_anomalies_flagged": 1423,
+  "booking_status_breakdown": {
+    "Completed": 24641,
+    "Cancelled": 3559,
+    "Incomplete": 1800
+  },
+  "cancellation_actor_breakdown": {
+    "None (Completed)": 24641,
+    "Customer": 2113,
+    "Incomplete Trip": 1800,
+    "Driver": 1446
+  }
+}
