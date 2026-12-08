@@ -3,631 +3,871 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rapido July 2025 — Executive & Operational Ride-Hailing Dashboard</title>
+  <title>Rapido July 2025 — Executive &amp; Operational Intelligence Dashboard</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
+  <!-- Google Font: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Chart.js for crisp, responsive data visualizations -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
-            /* Colorblind-safe BI palette from Dashboard Designer skill */
-            biBlue: '#0077BB',
-            biOrange: '#EE7733',
-            biTeal: '#009988',
-            biRed: '#CC3311',
-            biSlate: '#64748B',
+            finCanvas: '#F5F5F4',
+            finCard: '#FFFFFF',
+            finSubtle: '#F8F8F7',
+            finInk: '#1A1A1A',
+            finMuted: '#78716C',
+            finOrange: '#F9C935',
+            finOrangeDeep: '#EAB308',
+            finGreen: '#16A34A',
+            finRed: '#DC2626',
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --bg-canvas: #F5F5F2;
+      --bg-shell: #FAFAF7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4F3EE;
+      --text-main: #141416;
+      --text-muted: #6E6D68;
+      --border-soft: #E8E6DF;
+      --accent-orange: #F9C935;
+      --accent-charcoal: #141416;
+    }
+
+    body.dark-theme {
+      --bg-canvas: #0E0E10;
+      --bg-shell: #141416;
+      --bg-card: #1C1C20;
+      --bg-subtle: #25252A;
+      --text-main: #F8FAFC;
+      --text-muted: #A1A1AA;
+      --border-soft: #2E2E34;
+      --accent-orange: #F9C935;
+      --accent-charcoal: #F9C935;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    .tab-active {
-      background-color: #0077BB;
+
+    .app-shell {
+      background-color: var(--bg-shell);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 20px 50px rgba(20, 20, 22, 0.06);
+    }
+
+    .fin-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      box-shadow: 0 2px 10px rgba(20, 20, 22, 0.025);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .fin-subcard {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+    }
+
+    /* Signature Rapido Electric Yellow Hero Card with High-Contrast Black Typography */
+    .fin-hero-orange {
+      background: linear-gradient(135deg, #FDE047 0%, #F9C935 55%, #EAB308 100%);
+      color: #141416;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(249, 201, 53, 0.28);
+    }
+
+    /* Signature Rapido Deep Charcoal Black Card */
+    .fin-hero-dark {
+      background: linear-gradient(145deg, #242428 0%, #111113 100%);
       color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 119, 187, 0.25);
+      border-radius: 18px;
     }
-    .tab-inactive {
-      background-color: #FFFFFF;
-      color: #475569;
+
+    /* Striped Rapido yellow pill pattern for progress bar & badges */
+    .striped-orange {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #141416,
+        #141416 6px,
+        #F9C935 6px,
+        #F9C935 12px
+      );
     }
-    .tab-inactive:hover {
-      background-color: #F1F5F9;
-      color: #0F172A;
+
+    /* Left Vertical Floating Sidebar Pill Rail */
+    .sidebar-rail {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 9999px;
+      box-shadow: 0 4px 16px rgba(20, 20, 22, 0.04);
     }
-    .card-surface {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 0.875rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+    .nav-item-btn {
+      transition: all 0.2s ease;
     }
-    .chart-wrapper {
+
+    .nav-item-btn.active {
+      background-color: #141416;
+      color: #F9C935;
+      box-shadow: 0 6px 14px rgba(20, 20, 22, 0.22);
+    }
+
+    body.dark-theme .nav-item-btn.active {
+      background-color: #F9C935;
+      color: #141416;
+    }
+
+    .top-pill-bar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 9999px;
+    }
+
+    .chart-box {
       position: relative;
       width: 100%;
-      height: 270px;
+      height: 255px;
     }
-    @media (max-width: 640px) {
-      .chart-wrapper {
-        height: 230px;
+
+    @media (max-width: 768px) {
+      .chart-box {
+        height: 225px;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen p-2 sm:p-4 lg:p-6 antialiased">
 
-  <!-- TOP EXECUTIVE HEADER & GLOBAL FILTER BAR (Dashboard Designer Step 3 & 7) -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Brand & Decision Title -->
-        <div class="flex items-start sm:items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#0077BB] flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-sm">
-            R
+  <!-- OUTER FINEXY ROUNDED APPLICATION CONTAINER -->
+  <div class="app-shell max-w-[1440px] mx-auto rounded-[28px] p-4 sm:p-6 lg:p-7 flex flex-col gap-6">
+
+    <!-- TOP HEADER ROW (Logo + Top Pill Filter/Quick-Nav + Profile & Audit Controls) -->
+    <header class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between xl:justify-start gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#F9C935] flex items-center justify-center text-[#141416] font-extrabold text-lg shadow-sm border border-[#141416]/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
           </div>
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-                Rapido Operations Scorecard — July 2025 Funnel &amp; GMV Recovery
-              </h1>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-                17.86% Non-Completion Alert
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-extrabold tracking-tight">Rapido BI</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F9C935] text-[#141416]">
+                July 2025 Audit
               </span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Audience: VP Operations &amp; Marketplace Strategy · Scope: July 1–31, 2025 (n = 30,000 bookings) · Metric Basis: Gross Merchandise Value (GMV)
+            <p class="text-[11px] text-[var(--text-muted)]">JAMIEL-J/Rapido-Ride-Analysis</p>
+          </div>
+        </div>
+
+        <!-- Mobile Theme Toggle -->
+        <button id="mobileThemeBtn" type="button" aria-label="Toggle theme" class="xl:hidden w-9 h-9 rounded-full top-pill-bar flex items-center justify-center text-xs font-bold">
+          ◐
+        </button>
+      </div>
+
+      <!-- CENTER FLOATING PILL BAR (Interactive Slicers + Quick View Pills) -->
+      <div class="top-pill-bar px-2.5 py-1.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 self-stretch xl:self-auto">
+        <button type="button" data-page="page1" class="top-pill-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#141416] text-[#F9C935] transition">
+          Overview
+        </button>
+        <button type="button" data-page="page2" class="top-pill-tab px-4 py-1.5 rounded-full text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition">
+          Hotspots &amp; TAT
+        </button>
+        <button type="button" data-page="page3" class="top-pill-tab px-4 py-1.5 rounded-full text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition">
+          GMV &amp; Economics
+        </button>
+
+        <span class="hidden sm:inline-block h-4 w-[1px] bg-[var(--border-soft)] mx-1"></span>
+
+        <!-- Vehicle Slicer Pill -->
+        <div class="flex items-center gap-1.5 bg-[var(--bg-subtle)] rounded-full px-3 py-1">
+          <span class="text-[11px] font-medium text-[var(--text-muted)]">Mode:</span>
+          <select id="filterVehicle" class="text-xs font-bold bg-transparent focus:outline-none cursor-pointer">
+            <option value="ALL">All (30K)</option>
+            <option value="Bike">Bike (21K)</option>
+            <option value="Auto">Auto (9K)</option>
+          </select>
+        </div>
+
+        <!-- Hub Slicer Pill -->
+        <div class="flex items-center gap-1.5 bg-[var(--bg-subtle)] rounded-full px-3 py-1">
+          <span class="text-[11px] font-medium text-[var(--text-muted)]">Hub:</span>
+          <select id="filterCity" class="text-xs font-bold bg-transparent focus:outline-none cursor-pointer">
+            <option value="ALL">All 5 Cities</option>
+            <option value="Pune">Pune</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bengaluru">Bengaluru</option>
+          </select>
+        </div>
+
+        <button id="resetFiltersBtn" type="button" class="text-[11px] font-extrabold text-[#141416] bg-[#F9C935] hover:bg-[#EAB308] rounded-full px-3 py-1 transition">
+          Reset
+        </button>
+      </div>
+
+      <!-- RIGHT ACTION ICONS & ANALYST PROFILE CHIP -->
+      <div class="hidden xl:flex items-center gap-2.5">
+        <button id="toggleAuditBtn" type="button" title="View Analytical Constraints & Data Quality Audit" class="top-pill-bar px-3.5 py-2 flex items-center gap-2 text-xs font-semibold hover:border-[#F9C935] transition">
+          <span class="w-2 h-2 rounded-full bg-[#F9C935] ring-2 ring-[#141416]/20"></span>
+          <span>Data Guardrails</span>
+        </button>
+
+        <div class="top-pill-bar pl-2 pr-4 py-1.5 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-[#141416] text-[#F9C935] flex items-center justify-center text-xs font-extrabold">
+            JJ
+          </div>
+          <div class="leading-tight">
+            <div class="text-xs font-bold">J. Jamiel</div>
+            <div class="text-[10px] text-[var(--text-muted)]">Mobile-Only BI Audit</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY LAYOUT: LEFT VERTICAL SIDEBAR RAIL + MAIN 3-PAGE WORKSPACE -->
+    <div class="flex flex-col lg:flex-row gap-5 lg:gap-6 items-start">
+
+      <!-- SEPARATED 3-DASHBOARD VERTICAL SIDEBAR (Finexy Floating Pill Rail) -->
+      <aside aria-label="Dashboard Sidebar Navigation" class="w-full lg:w-[228px] shrink-0 flex lg:flex-col gap-3">
+        <!-- Theme Switcher Pill (Top of Sidebar just like reference image) -->
+        <div class="hidden lg:flex sidebar-rail p-1.5 flex-col items-center gap-1 w-12">
+          <button id="lightModeBtn" type="button" title="Light Mode" class="w-9 h-9 rounded-full bg-[var(--bg-subtle)] flex items-center justify-center text-xs font-bold">
+            ☀
+          </button>
+          <button id="darkModeBtn" type="button" title="Dark Mode" class="w-9 h-9 rounded-full flex items-center justify-center text-xs text-[var(--text-muted)] hover:text-[var(--text-main)]">
+            ☾
+          </button>
+        </div>
+
+        <!-- Primary 3-Dashboard Sidebar Navigation Container -->
+        <nav class="fin-card p-2.5 w-full flex flex-row lg:flex-col gap-1.5 overflow-x-auto">
+          <div class="hidden lg:block px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            3-Page Dashboards
+          </div>
+
+          <button type="button" data-page="page1" class="nav-item-btn active flex-1 lg:flex-none flex items-center gap-3 px-3.5 py-2.5 rounded-full text-left whitespace-nowrap">
+            <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <div class="leading-tight">
+              <div class="text-xs font-bold">1. Funnel Overview</div>
+              <div class="text-[10px] opacity-75 hidden sm:block">Volume &amp; Attribution</div>
+            </div>
+          </button>
+
+          <button type="button" data-page="page2" class="nav-item-btn flex-1 lg:flex-none flex items-center gap-3 px-3.5 py-2.5 rounded-full text-left text-[var(--text-muted)] hover:text-[var(--text-main)] whitespace-nowrap">
+            <span class="w-7 h-7 rounded-full bg-[var(--bg-subtle)] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <div class="leading-tight">
+              <div class="text-xs font-bold">2. Ops &amp; TAT Friction</div>
+              <div class="text-[10px] opacity-75 hidden sm:block">Hubs &amp; Drop Reasons</div>
+            </div>
+          </button>
+
+          <button type="button" data-page="page3" class="nav-item-btn flex-1 lg:flex-none flex items-center gap-3 px-3.5 py-2.5 rounded-full text-left text-[var(--text-muted)] hover:text-[var(--text-main)] whitespace-nowrap">
+            <span class="w-7 h-7 rounded-full bg-[var(--bg-subtle)] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <div class="leading-tight">
+              <div class="text-xs font-bold">3. GMV &amp; Economics</div>
+              <div class="text-[10px] opacity-75 hidden sm:block">Recovery &amp; Pareto</div>
+            </div>
+          </button>
+
+          <div class="hidden lg:block my-1.5 border-t border-[var(--border-soft)]"></div>
+
+          <!-- Active Filter Summary Card inside Sidebar -->
+          <div class="hidden lg:block fin-subcard p-3 mt-1 space-y-1.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Active Dataset Slice</div>
+            <div id="sidebarSliceLabel" class="text-xs font-bold leading-snug">All Vehicles · All 5 Hubs</div>
+            <div id="sidebarSliceCount" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-[#F9C935]/30 text-[var(--text-main)] inline-block">30,000 audited rides</div>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <div class="flex-1 w-full space-y-5">
+
+        <!-- GREETING / EXECUTIVE BRIEFING HEADER (Exact Finexy Hero Greeting Style) -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+          <div>
+            <h1 id="pageHeroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Operations Overview, July 2025
+            </h1>
+            <p id="pageHeroSubtitle" class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+              Monitor ride completion health, diagnose 17.86% funnel leakage, and track recoverable GMV.
             </p>
           </div>
-        </div>
-
-        <!-- Global Interactive Filters (Top Right) -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
-            <label for="filterVehicle" class="text-xs font-semibold text-slate-500">Vehicle:</label>
-            <select id="filterVehicle" class="text-xs font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer">
-              <option value="ALL">All Vehicles (30,000)</option>
-              <option value="Bike">Bike (21,001 · 70%)</option>
-              <option value="Auto">Auto (8,999 · 30%)</option>
-            </select>
-          </div>
-
-          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
-            <label for="filterCity" class="text-xs font-semibold text-slate-500">Pickup Hub:</label>
-            <select id="filterCity" class="text-xs font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer">
-              <option value="ALL">All 5 Hubs</option>
-              <option value="Pune">Pune (18.27% Fail)</option>
-              <option value="Hyderabad">Hyderabad (17.99% Fail)</option>
-              <option value="Delhi">Delhi (17.83% Fail)</option>
-              <option value="Chennai">Chennai (17.81% Fail)</option>
-              <option value="Bengaluru">Bengaluru (17.42% Fail)</option>
-            </select>
-          </div>
-
-          <button id="resetFiltersBtn" type="button" class="text-xs font-semibold text-[#0077BB] hover:text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg px-3 py-1.5 transition">
-            Reset
-          </button>
-          <span id="activeSliceBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-            Slice: All Vehicles · All Hubs (n = 30,000)
-          </span>
-        </div>
-      </div>
-
-      <!-- 3-PAGE NAVIGATION TABS -->
-      <nav aria-label="Dashboard Pages" class="mt-3.5 flex flex-wrap gap-2">
-        <button type="button" data-page="page1" class="page-tab tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-          <span class="w-5 h-5 rounded-md bg-white/20 text-current flex items-center justify-center text-xs font-bold">1</span>
-          <span>Executive Funnel &amp; Attribution</span>
-        </button>
-        <button type="button" data-page="page2" class="page-tab tab-inactive border border-slate-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-          <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold">2</span>
-          <span>Operational Hotspots &amp; TAT Friction</span>
-        </button>
-        <button type="button" data-page="page3" class="page-tab tab-inactive border border-slate-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-          <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold">3</span>
-          <span>GMV Recovery, Pareto &amp; Unit Economics</span>
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- MAIN WORKSPACE (15-20% Breathable Whitespace, F-Pattern Hierarchy) -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- ANALYTICAL CONSTRAINTS & DATA QUALITY GOVERNANCE BANNER -->
-    <details open class="card-surface border-l-4 border-l-amber-500 bg-amber-50/40 overflow-hidden">
-      <summary class="px-5 py-3.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 select-none hover:bg-amber-50/70 transition">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-amber-100 text-amber-800 font-bold text-xs">!</span>
-          <span class="text-xs sm:text-sm font-bold text-slate-900">
-            Analytical Constraints, Methodology Guardrails &amp; Data Quality Audit (n = 30,000 Audited Rows)
-          </span>
-        </div>
-        <span class="text-xs font-semibold text-[#0077BB]">Toggle Audit Notes ▾</span>
-      </summary>
-      <div class="px-5 pb-4 pt-1 border-t border-amber-200/70 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs text-slate-700">
-        <div class="bg-white/90 rounded-lg p-3 border border-slate-200/80">
-          <div class="font-bold text-slate-900 mb-1">1. Single-Month Window (No MoM Claims)</div>
-          <p class="leading-relaxed">
-            Dataset covers <strong>July 1–31, 2025 only</strong> (4 full weeks + 3-day Week 5). Trends are normalized to daily run-rates; month-over-month or seasonal elasticity cannot be inferred.
-          </p>
-        </div>
-        <div class="bg-white/90 rounded-lg p-3 border border-slate-200/80">
-          <div class="font-bold text-slate-900 mb-1">2. GMV Basis (Not Net Take-Rate Revenue)</div>
-          <p class="leading-relaxed">
-            <code>Booking_Value</code> represents gross trip value (<strong>GMV</strong>). Commission rates, incentives, and driver payouts are absent—so lost/recoverable figures reflect GMV, not net EBITDA.
-          </p>
-        </div>
-        <div class="bg-white/90 rounded-lg p-3 border border-slate-200/80">
-          <div class="font-bold text-slate-900 mb-1">3. Quarantined Pre-Aggregated Fields</div>
-          <p class="leading-relaxed">
-            Row-level pre-aggregated columns and mismatched <code>Vehicle_Image</code> URLs were quarantined in Notebook 01 to prevent double-counting or visual attribution errors.
-          </p>
-        </div>
-        <div class="bg-white/90 rounded-lg p-3 border border-slate-200/80">
-          <div class="font-bold text-slate-900 mb-1">4. Synthetic OD Pairs vs. Intra-City Distances</div>
-          <p class="leading-relaxed">
-            Origin–destination labels contain synthetic inter-city pairs paired with short intra-city distances (median ~8–12 km). Location analysis is strictly scoped to <strong>Pickup Hub</strong> demand.
-          </p>
-        </div>
-        <div class="bg-white/90 rounded-lg p-3 border border-slate-200/80">
-          <div class="font-bold text-slate-900 mb-1">5. Retained Statistical Extremes (Flagged)</div>
-          <p class="leading-relaxed">
-            <strong>0 duplicates</strong> and <strong>0 hard physical errors</strong> (&le;0 fare/distance). <strong>1,457</strong> short-trip <code>fare_per_km</code> outliers (minimum-fare floors) and <strong>1,423</strong> speed anomalies were retained and flagged rather than deleted.
-          </p>
-        </div>
-        <div class="bg-white/90 rounded-lg p-3 border border-slate-200/80">
-          <div class="font-bold text-slate-900 mb-1">6. Missing Granular Sub-Reasons &amp; Timestamps</div>
-          <p class="leading-relaxed">
-            Customer/driver cancellations lack free-text reason codes and exact cancellation timestamps; root-cause attribution relies on actor flags, TAT distributions, and cohort Pareto curves.
-          </p>
-        </div>
-      </div>
-    </details>
-
-    <!-- ===================================================================== -->
-    <!-- PAGE 1: EXECUTIVE FUNNEL & CANCELLATION ATTRIBUTION (Q1 & Q2)         -->
-    <!-- ===================================================================== -->
-    <section id="page1" class="dashboard-page space-y-6">
-
-      <!-- Level 1 Headline KPIs (4 Cards: Top-Left Hero Metric -> Details Right) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- KPI 1: Hero Completion Rate -->
-        <div class="card-surface p-5 border-l-4 border-l-[#009988]">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completion Rate</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-teal-50 text-[#009988]">Target: 88.0%</span>
-          </div>
-          <div id="p1-kpi-comp-rate" class="text-3xl font-extrabold text-slate-900 mt-2">82.14%</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p1-kpi-comp-count" class="font-medium text-slate-600">24,641 completed rides</span>
-            <span class="font-semibold text-[#CC3311]">▼ 5.86 pp vs target</span>
-          </div>
-        </div>
-
-        <!-- KPI 2: Cancellation Rate -->
-        <div class="card-surface p-5 border-l-4 border-l-[#EE7733]">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cancellation Rate</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-orange-50 text-[#EE7733]">Threshold: &lt;8.0%</span>
-          </div>
-          <div id="p1-kpi-cancel-rate" class="text-3xl font-extrabold text-slate-900 mt-2">11.86%</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p1-kpi-cancel-count" class="font-medium text-slate-600">3,559 cancelled rides</span>
-            <span class="font-semibold text-[#EE7733]">59% Cust · 41% Drv</span>
-          </div>
-        </div>
-
-        <!-- KPI 3: Incomplete Trip Rate -->
-        <div class="card-surface p-5 border-l-4 border-l-[#CC3311]">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Incomplete Trip Rate</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-red-50 text-[#CC3311]">Threshold: &lt;4.0%</span>
-          </div>
-          <div id="p1-kpi-inc-rate" class="text-3xl font-extrabold text-slate-900 mt-2">6.00%</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p1-kpi-inc-count" class="font-medium text-slate-600">1,800 mid-trip drops</span>
-            <span class="font-semibold text-[#CC3311]">▲ 2.00 pp over limit</span>
-          </div>
-        </div>
-
-        <!-- KPI 4: Daily Run-Rate & Rapid Rebooking -->
-        <div class="card-surface p-5 border-l-4 border-l-[#0077BB]">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Daily Demand Run-Rate</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-sky-50 text-[#0077BB]">31 Days (Jul)</span>
-          </div>
-          <div id="p1-kpi-daily-rate" class="text-3xl font-extrabold text-slate-900 mt-2">967.7 / day</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p1-kpi-total-count" class="font-medium text-slate-600">30,000 total bookings</span>
-            <span class="font-semibold text-slate-600">5m rebook: 0.05%</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Level 2 Primary Context Charts (F-Pattern Row 2: 2 Large Charts) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Primary Chart (7 cols): Weekly Normalized Daily Demand & Failure Stability -->
-        <div class="card-surface p-5 lg:col-span-7">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">
-                Failure rates hold flat at ~18% across all 5 weeks—confirming systemic friction
-              </h2>
-              <p class="text-xs text-slate-500">
-                Daily booking run-rate (normalized for 3-day Week 5) vs. Cancellation &amp; Incomplete %
-              </p>
-            </div>
-            <span class="text-[11px] font-medium text-slate-400">Jul 1–31, 2025</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartWeeklyTrend"></canvas>
-          </div>
-        </div>
-
-        <!-- Secondary Chart (5 cols): Actor Attribution Breakdown -->
-        <div class="card-surface p-5 lg:col-span-5">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">
-                Customers initiate 59.4% of cancellations, but drivers drive 40.6%
-              </h2>
-              <p class="text-xs text-slate-500">
-                Booking outcome &amp; cancellation actor split across total demand
-              </p>
-            </div>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartActorAttribution"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Level 3 Supporting Detail Row (Vehicle Split + Executive Takeaway Banner) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="card-surface p-5 lg:col-span-6">
-          <h2 class="text-sm font-bold text-slate-900">
-            Bike (70% volume) and Auto (30% volume) exhibit nearly identical failure profiles
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Cancellation and incomplete trip rates by vehicle mode (%)
-          </p>
-          <div class="chart-wrapper" style="height: 220px;">
-            <canvas id="chartVehicleSplit"></canvas>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 lg:col-span-6 flex flex-col justify-between bg-slate-50/70">
-          <div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#0077BB]/10 text-[#0077BB]">
-              DIAGNOSTIC TAKEAWAY · QUESTIONS 1 &amp; 2
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="mobileAuditBtn" type="button" class="xl:hidden fin-card px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#F9C935]"></span>
+              <span>Audit &amp; Constraints</span>
+            </button>
+            <span id="liveSlicePill" class="fin-card px-3.5 py-1.5 text-xs font-bold text-[var(--text-muted)]">
+              Scope: Public Static CSV · 30,000 Rows
             </span>
-            <h3 class="text-base font-bold text-slate-900 mt-2.5">
-              Why 17.86% Non-Completion Requires Structural Dispatch Fixes Over Surge Tweaks
-            </h3>
-            <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-[#009988] font-bold mt-0.5">●</span>
-                <span><strong>No Localized Spike:</strong> Weekly failure rates stay between <strong>16.29% and 18.21%</strong>, and weekday (<strong>17.69%</strong>) vs. weekend (<strong>18.37%</strong>) variance is only 0.68 pp.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#EE7733] font-bold mt-0.5">●</span>
-                <span><strong>High-Intent Abandonment:</strong> Only <strong>0.05%</strong> of customer-cancelled rides rebook within 5 minutes—meaning cancelled sessions represent permanent lost demand rather than instant retries.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#0077BB] font-bold mt-0.5">●</span>
-                <span><strong>Mode-Agnostic Friction:</strong> Both Bike (<strong>17.74%</strong> non-completion) and Auto (<strong>18.15%</strong>) suffer equally, pointing to shared dispatch UX and pickup verification gaps.</span>
-              </li>
-            </ul>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-            <span>Next: Inspect Hub, Payment &amp; TAT Hotspots →</span>
-            <button type="button" onclick="switchPage('page2')" class="font-semibold text-[#0077BB] hover:underline">
-              Go to Page 2
+        </div>
+
+        <!-- COLLAPSIBLE DATA QUALITY & ANALYTICAL CONSTRAINTS DRAWER -->
+        <div id="auditConstraintsBox" class="fin-card p-5 border-l-4 border-l-[#F9C935]">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#F9C935] text-[#141416] flex items-center justify-center text-xs font-extrabold">!</span>
+              <h2 class="text-xs sm:text-sm font-extrabold">
+                Analytical Constraints &amp; Data Quality Audit Guardrails (Notebook 01 Verified)
+              </h2>
+            </div>
+            <button id="closeAuditBtn" type="button" class="text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)]">
+              Hide ✕
             </button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PAGE 2: OPERATIONAL HOTSPOTS, TAT MECHANICS & INCOMPLETE REASONS      -->
-    <!-- ===================================================================== -->
-    <section id="page2" class="dashboard-page hidden space-y-6">
-
-      <!-- Level 1 Operational KPIs -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="card-surface p-5 border-l-4 border-l-[#0077BB]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mean Vehicle TAT (V_TAT)</span>
-          <div id="p2-kpi-vtat" class="text-3xl font-extrabold text-slate-900 mt-2">16.96 min</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span class="text-slate-600">Median: 17.0m · P90: 27.0m</span>
-            <span class="font-semibold text-slate-500">Flat across outcomes</span>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 border-l-4 border-l-[#EE7733]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mean Customer TAT (C_TAT)</span>
-          <div id="p2-kpi-ctat" class="text-3xl font-extrabold text-slate-900 mt-2">22.04 min</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span class="text-slate-600">Median: 22.0m · P90: 36.0m</span>
-            <span class="font-semibold text-[#EE7733]">Long wait tail</span>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 border-l-4 border-l-[#CC3311]">
-          <span id="p2-kpi-hub-label" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Top Hub Failure Rate</span>
-          <div id="p2-kpi-hub-rate" class="text-3xl font-extrabold text-slate-900 mt-2">18.27%</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p2-kpi-hub-sub" class="text-slate-600">Pune (vs. 17.42% Bengaluru)</span>
-            <span class="font-semibold text-slate-600">0.85 pp city spread</span>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 border-l-4 border-l-[#009988]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Preventable Incomplete</span>
-          <div id="p2-kpi-prev-count" class="text-3xl font-extrabold text-slate-900 mt-2">1,098 trips</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p2-kpi-prev-sub" class="text-slate-600">61.0% of 1,800 incomplete</span>
-            <span class="font-semibold text-[#009988]">Network + Delay + No-Show</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Level 2 Primary Context Charts -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Pickup Location Stacked Failure Chart -->
-        <div class="card-surface p-5 lg:col-span-6">
-          <h2 class="text-sm font-bold text-slate-900">
-            All 5 pickup hubs cluster between 17.4% and 18.3% total failure—led by Pune
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Stacked Customer Cancel %, Driver Cancel %, and Incomplete % by Pickup City
-          </p>
-          <div class="chart-wrapper">
-            <canvas id="chartPickupHubs"></canvas>
-          </div>
-        </div>
-
-        <!-- Incomplete Reasons Horizontal Bar -->
-        <div class="card-surface p-5 lg:col-span-6">
-          <h2 class="text-sm font-bold text-slate-900">
-            Network issues (21.1%), early cancels (20.4%) &amp; driver delays (20.1%) lead mid-trip drops
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Root-cause distribution across all 1,800 Incomplete Trips (₹251.9K Lost GMV)
-          </p>
-          <div class="chart-wrapper">
-            <canvas id="chartIncompleteReasons"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Level 3 Supporting Detail: Payment Method & Intraday Time Buckets -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="card-surface p-5 lg:col-span-6">
-          <h2 class="text-sm font-bold text-slate-900">
-            Digital channels (Wallet 18.41%, Card 18.03%) fail slightly more than Cash (17.08%)
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Booking share &amp; failure rate comparison across payment channels
-          </p>
-          <div class="chart-wrapper" style="height: 220px;">
-            <canvas id="chartPaymentChannels"></canvas>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 lg:col-span-6">
-          <h2 class="text-sm font-bold text-slate-900">
-            Evening Peak (17–21h) hits 18.03% failure, driven by elevated driver cancellations (5.12%)
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Intraday failure rates across 5 operational dayparts
-          </p>
-          <div class="chart-wrapper" style="height: 220px;">
-            <canvas id="chartIntradayBuckets"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PAGE 3: GMV LEAKAGE & RECOVERY, COHORT PARETO & FARE-PER-KM ECONOMICS -->
-    <!-- ===================================================================== -->
-    <section id="page3" class="dashboard-page hidden space-y-6">
-
-      <!-- Interactive Scenario Selector Bar for GMV Recovery -->
-      <div class="card-surface p-4 bg-gradient-to-r from-sky-50 via-white to-teal-50 border-sky-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#0077BB]">Interactive GMV Recovery Simulator</span>
-          <p class="text-xs text-slate-600 mt-0.5">
-            Addressable Operational GMV Pool (Filtered) = <strong id="p3-addressable-pool">₹504,923.09/mo</strong> (100% Driver Cancels + Preventable Incomplete + 50% Customer Cancels)
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-scenario="15" class="scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
-            Conservative (15%)
-          </button>
-          <button type="button" data-scenario="25" class="scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0077BB] text-white shadow-sm transition">
-            Moderate (25%)
-          </button>
-          <button type="button" data-scenario="35" class="scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
-            Stretch (35%)
-          </button>
-        </div>
-      </div>
-
-      <!-- Level 1 Unit-Economics & Recovery KPIs -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="card-surface p-5 border-l-4 border-l-[#009988]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Realized Completed GMV</span>
-          <div id="p3-kpi-realized-gmv" class="text-3xl font-extrabold text-slate-900 mt-2">₹34.47L</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p3-kpi-realized-exact" class="text-slate-600">₹3,447,119.61 (82.13%)</span>
-            <span id="p3-kpi-avg-fare" class="font-semibold text-[#009988]">Avg ₹139.89/ride</span>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 border-l-4 border-l-[#CC3311]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Lost GMV (Leakage)</span>
-          <div id="p3-kpi-lost-gmv" class="text-3xl font-extrabold text-slate-900 mt-2">₹7.50L</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p3-kpi-lost-exact" class="text-slate-600">₹750,068.94 (17.87%)</span>
-            <span id="p3-kpi-lost-annual" class="font-semibold text-[#CC3311]">₹90.0L/yr run-rate</span>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 border-l-4 border-l-[#0077BB]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Projected Monthly Recovery</span>
-          <div id="p3-kpi-monthly-rec" class="text-3xl font-extrabold text-[#0077BB] mt-2">₹1.26L</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p3-kpi-monthly-exact" class="text-slate-600">₹126,230.77 / month</span>
-            <span id="p3-kpi-annual-rec" class="font-semibold text-[#009988]">₹15.15L / yr</span>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 border-l-4 border-l-[#EE7733]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Core Median Fare / KM</span>
-          <div id="p3-kpi-fpk" class="text-3xl font-extrabold text-slate-900 mt-2">₹10.20</div>
-          <div class="mt-2 flex items-center justify-between text-xs">
-            <span id="p3-kpi-fpk-sub" class="text-slate-600">Bike ₹10.25 · Auto ₹10.06</span>
-            <span class="font-semibold text-slate-600">95.1% non-outlier</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Level 2 Primary Charts: GMV Leakage Waterfall & Cohort Pareto Concentration -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="card-surface p-5 lg:col-span-6">
-          <h2 class="text-sm font-bold text-slate-900">
-            ₹7.50L monthly GMV leaks across Customer Cancels (₹2.96L), Incomplete (₹2.52L) &amp; Driver Cancels (₹2.02L)
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Gross Merchandise Value (INR Lakhs) by outcome bucket &amp; recovery upside
-          </p>
-          <div class="chart-wrapper">
-            <canvas id="chartGmvBreakdown"></canvas>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 lg:col-span-6">
-          <h2 class="text-sm font-bold text-slate-900">
-            Top 20% of customers drive 92.2% of rider cancels; top 20% of drivers drive 43.9%
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Cumulative cancellation concentration (Pareto curve across 900 drivers &amp; 8,676 riders)
-          </p>
-          <div class="chart-wrapper">
-            <canvas id="chartParetoCohort"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Level 3 Supporting Detail: Fare-per-KM Curve + Prioritized Action Matrix -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="card-surface p-5 lg:col-span-5">
-          <h2 class="text-sm font-bold text-slate-900">
-            Base-fare minimums inflate 0–2 km unit fares (~₹79/km), stabilizing at ₹7–₹11/km beyond 10 km
-          </h2>
-          <p class="text-xs text-slate-500 mb-3">
-            Median Fare per KM (INR) by distance band (includes 1,457 flagged short-trip floor outliers; core n = 28,543)
-          </p>
-          <div class="chart-wrapper" style="height: 235px;">
-            <canvas id="chartFarePerKm"></canvas>
-          </div>
-        </div>
-
-        <div class="card-surface p-5 lg:col-span-7 overflow-x-auto">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">
-                Prioritized Operational Action Matrix (Ranked by Controllable GMV Impact)
-              </h2>
-              <p class="text-xs text-slate-500">
-                Targeted interventions mapped directly to high-leverage cohorts and failure modes
-              </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="fin-subcard p-3">
+              <div class="font-bold mb-1">1. Single-Month Horizon (July 2025)</div>
+              <p class="text-[var(--text-muted)] leading-relaxed">Covers July 1–31, 2025 only (W1–W4 = 7d; W5 = 3d). Normalized to daily run-rates; no MoM claims.</p>
+            </div>
+            <div class="fin-subcard p-3">
+              <div class="font-bold mb-1">2. Gross GMV vs. Net Revenue</div>
+              <p class="text-[var(--text-muted)] leading-relaxed"><code>Booking_Value</code> is gross trip GMV (₹41.97L total). Platform take-rate &amp; incentives are excluded.</p>
+            </div>
+            <div class="fin-subcard p-3">
+              <div class="font-bold mb-1">3. Public Static Dataset &amp; Quarantines</div>
+              <p class="text-[var(--text-muted)] leading-relaxed">Public CSV (not live DB); pre-aggregated row columns &amp; mismatched vehicle image URLs quarantined.</p>
+            </div>
+            <div class="fin-subcard p-3">
+              <div class="font-bold mb-1">4. Synthetic OD Pairs Scoped to Hubs</div>
+              <p class="text-[var(--text-muted)] leading-relaxed">Inter-city OD labels carry short intra-city distances (~8–12 km); geo splits focus on Pickup Hubs.</p>
+            </div>
+            <div class="fin-subcard p-3">
+              <div class="font-bold mb-1">5. Zero Hard Errors · Flagged Extremes</div>
+              <p class="text-[var(--text-muted)] leading-relaxed">0 duplicates/negative values. 1,457 short-trip fare/km floors &amp; 1,423 speed anomalies flagged &amp; retained.</p>
+            </div>
+            <div class="fin-subcard p-3">
+              <div class="font-bold mb-1">6. Actor &amp; TAT Root-Cause Inference</div>
+              <p class="text-[var(--text-muted)] leading-relaxed">Cancellations lack free-text notes; attribution combines actor flags, TAT quantiles &amp; Pareto curves.</p>
             </div>
           </div>
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider">
-                <th class="py-2.5 pr-3 font-semibold">Priority</th>
-                <th class="py-2.5 px-3 font-semibold">Target Cohort / Issue</th>
-                <th class="py-2.5 px-3 font-semibold">Lost GMV</th>
-                <th class="py-2.5 pl-3 font-semibold">Recommended Intervention</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700">
-              <tr>
-                <td class="py-3 pr-3 font-bold text-[#CC3311] whitespace-nowrap">P1 · Supply</td>
-                <td class="py-3 px-3 font-semibold text-slate-900">
-                  Driver Cancellations<br />
-                  <span class="font-normal text-slate-500">1,446 rides (Top 20% = 43.9%)</span>
-                </td>
-                <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">₹201,709</td>
-                <td class="py-3 pl-3">
-                  Enforce acceptance-to-pickup commitment scoring for top-quintile cancelling drivers, show upfront drop previews, and auto-reassign stalled pickups.
-                </td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-3 font-bold text-[#EE7733] whitespace-nowrap">P2 · Rider UX</td>
-                <td class="py-3 px-3 font-semibold text-slate-900">
-                  Customer Cancellations<br />
-                  <span class="font-normal text-slate-500">2,113 rides (Top 20% = 92.2%)</span>
-                </td>
-                <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">₹296,454</td>
-                <td class="py-3 pl-3">
-                  Deploy live driver-approach telemetry, ETA confidence badges, and dynamic grace-window nudges to prevent session abandonment.
-                </td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-3 font-bold text-[#0077BB] whitespace-nowrap">P3 · Reliability</td>
-                <td class="py-3 px-3 font-semibold text-slate-900">
-                  Preventable Incomplete<br />
-                  <span class="font-normal text-slate-500">1,098 rides (Network/Delay/Pin)</span>
-                </td>
-                <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">₹154,987</td>
-                <td class="py-3 pl-3">
-                  Add offline trip-state caching (`380` network drops), mandatory arrival OTP verification (`356` no-shows), and auto-escalation for delayed drivers (`362`).
-                </td>
-              </tr>
-            </tbody>
-          </table>
         </div>
-      </div>
-    </section>
 
-  </main>
+        <!-- ================================================================= -->
+        <!-- PAGE 1: EXECUTIVE FUNNEL & ATTRIBUTION (FINEXY 3-COLUMN TOP GRID) -->
+        <!-- ================================================================= -->
+        <section id="page1" class="dashboard-page space-y-5">
 
-  <!-- FOOTER (Data Provenance & Refresh Metadata per Dashboard Designer Checklist) -->
-  <footer class="bg-white border-t border-slate-200 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>
-        <strong>Data Source:</strong> <code>JAMIEL-J/Rapido-Ride-Analysis</code> · <code>rapido_july2025_cleaned.csv.gz</code> (30,000 audited records; pre-aggregated columns quarantined)
-      </div>
-      <div>
-        Refresh Cadence: Monthly Executive Review · Currency: INR (₹) · Colorblind-Safe Okabe-Ito/Tol Palette
+          <!-- TOP ROW: EXACT FINEXY 3-CARD BENTO ARCHITECTURE -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <!-- CARD 1 (Left 4 cols): Gross GMV Hero + Action Pills + 3 Mini Hub/Channel Cards (Mirrors "Total Balance + Wallets") -->
+            <div class="fin-card p-5 lg:col-span-4 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[var(--text-muted)]">Realized Completed GMV</span>
+                  <span class="fin-subcard px-2.5 py-1 text-[11px] font-bold">INR ₹</span>
+                </div>
+                <div id="p1-hero-gmv" class="text-3xl font-extrabold tracking-tight mt-1.5">₹34,47,119.61</div>
+                <div class="mt-1.5 flex items-center gap-2 text-xs">
+                  <span id="p1-comp-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600">
+                    ▲ 82.14% completed
+                  </span>
+                  <span class="text-[var(--text-muted)]">of ₹41.97L gross demand</span>
+                </div>
+
+                <!-- Two Pill Action Buttons (Mirrors Transfer / Request) -->
+                <div class="grid grid-cols-2 gap-2.5 mt-4">
+                  <button type="button" onclick="switchPage('page3')" class="py-2.5 px-3 rounded-full bg-[#141416] text-[#F9C935] text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition">
+                    <span>↗ Recover ₹1.26L/mo</span>
+                  </button>
+                  <button type="button" onclick="switchPage('page2')" class="py-2.5 px-3 rounded-full fin-subcard text-xs font-bold flex items-center justify-center gap-1.5 hover:border-[#F9C935] transition">
+                    <span>⇄ Inspect Hotspots</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3 Mini Metric Cards (Mirrors USD / EUR / GBP Wallets) -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="font-bold">Outcome Split <span class="font-normal text-[var(--text-muted)]">| 30,000 bookings</span></span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="fin-subcard p-2.5">
+                    <div class="text-[10px] font-bold text-[var(--text-muted)]">COMPLETED</div>
+                    <div id="p1-mini-comp" class="text-sm font-extrabold mt-1">24,641</div>
+                    <div class="text-[10px] font-bold text-emerald-600 mt-0.5">Active</div>
+                  </div>
+                  <div class="fin-subcard p-2.5">
+                    <div class="text-[10px] font-bold text-[var(--text-muted)]">CANCELLED</div>
+                    <div id="p1-mini-canc" class="text-sm font-extrabold mt-1">3,559</div>
+                    <div class="text-[10px] font-bold text-amber-600 mt-0.5">11.86%</div>
+                  </div>
+                  <div class="fin-subcard p-2.5">
+                    <div class="text-[10px] font-bold text-[var(--text-muted)]">INCOMPLETE</div>
+                    <div id="p1-mini-inc" class="text-sm font-extrabold mt-1">1,800</div>
+                    <div class="text-[10px] font-bold text-red-600 mt-0.5">6.00%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 2 (Middle 4 cols): 2x2 KPI Grid with Signature Rapido Yellow & Black Hero Card -->
+            <div class="fin-card p-4 lg:col-span-4 grid grid-cols-2 gap-3">
+              <!-- Top-Left Hero Yellow Card -->
+              <div class="fin-hero-orange p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#141416]/85">Lost GMV Leakage</span>
+                  <span class="w-7 h-7 rounded-full bg-[#141416] text-[#F9C935] flex items-center justify-center text-xs font-extrabold">₹</span>
+                </div>
+                <div class="my-2">
+                  <div id="p1-card-lostgmv" class="text-2xl font-extrabold text-[#141416]">₹7.50L</div>
+                  <div class="text-[11px] font-semibold text-[#141416]/85 mt-1">▼ 17.87% of gross GMV</div>
+                </div>
+              </div>
+
+              <!-- Top-Right Neutral Card -->
+              <div class="fin-subcard p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[var(--text-muted)]">Customer Cancels</span>
+                  <span class="w-7 h-7 rounded-full bg-[var(--bg-card)] flex items-center justify-center text-xs font-bold">C</span>
+                </div>
+                <div class="my-2">
+                  <div id="p1-card-cust" class="text-2xl font-extrabold">2,113</div>
+                  <div id="p1-card-cust-pct" class="text-[11px] font-semibold text-red-500 mt-1">7.04% · 59.4% of cancels</div>
+                </div>
+              </div>
+
+              <!-- Bottom-Left Neutral Card -->
+              <div class="fin-subcard p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[var(--text-muted)]">Driver Cancels</span>
+                  <span class="w-7 h-7 rounded-full bg-[var(--bg-card)] flex items-center justify-center text-xs font-bold">D</span>
+                </div>
+                <div class="my-2">
+                  <div id="p1-card-drv" class="text-2xl font-extrabold">1,446</div>
+                  <div id="p1-card-drv-pct" class="text-[11px] font-semibold text-amber-600 mt-1">4.82% · 40.6% of cancels</div>
+                </div>
+              </div>
+
+              <!-- Bottom-Right Neutral Card -->
+              <div class="fin-subcard p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[var(--text-muted)]">Daily Run-Rate</span>
+                  <span class="w-7 h-7 rounded-full bg-[var(--bg-card)] flex items-center justify-center text-xs font-bold">31d</span>
+                </div>
+                <div class="my-2">
+                  <div id="p1-card-daily" class="text-2xl font-extrabold">967.7</div>
+                  <div class="text-[11px] font-semibold text-emerald-600 mt-1">▲ Stable across W1–W5</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 3 (Right 4 cols): Stacked Charcoal Black + Striped Rapido Yellow Bar Chart -->
+            <div class="fin-card p-5 lg:col-span-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-extrabold">Weekly Booking Outcome Mix</h2>
+                  <div class="flex items-center gap-3 text-[11px] font-semibold">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#F9C935] border border-[#141416]/20"></span>Failed</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#141416]"></span>Completed</span>
+                  </div>
+                </div>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                  Daily run-rate holds flat (~960–975/day); failure stays ~18%
+                </p>
+              </div>
+              <div class="chart-box mt-3" style="height: 205px;">
+                <canvas id="chartWeeklyStacked"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: SLA PROGRESS BAR + 3D FLEET CARDS (Left 4 cols) & FUNNEL LEDGER TABLE (Right 8 cols) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-4 flex flex-col gap-5">
+              <!-- SLA Target Progress Card -->
+              <!-- Fleet Mode Breakdown Cards -->
+              <div class="fin-card p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-extrabold">Fleet Mode Breakdown</h3>
+                  <span class="text-[11px] font-semibold text-[var(--text-muted)]">70% Bike · 30% Auto</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <!-- Bike Fleet Card -->
+                  <div class="fin-hero-dark p-3.5 flex flex-col justify-between min-h-[175px] relative overflow-hidden">
+                    <div class="flex items-center justify-between relative z-10">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15">Bike Fleet</span>
+                      <span class="text-xs font-extrabold text-[#F9C935]">70.0%</span>
+                    </div>
+                    <div class="w-full h-[84px] my-1.5 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center relative z-10 p-2">
+                      <!-- Crisp Rapido Yellow & Charcoal Bike Illustration -->
+                      <svg viewBox="0 0 180 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rapido Bike">
+                        <circle cx="38" cy="64" r="18" stroke="#F9C935" stroke-width="4.5" fill="#18181B" />
+                        <circle cx="38" cy="64" r="6" fill="#F9C935" />
+                        <circle cx="142" cy="64" r="18" stroke="#F9C935" stroke-width="4.5" fill="#18181B" />
+                        <circle cx="142" cy="64" r="6" fill="#F9C935" />
+                        <path d="M38 64L68 38H105L124 22H136" stroke="#F9C935" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M68 38L86 64H116L132 42" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M56 34C64 28 84 28 96 34L88 42H58L56 34Z" fill="#F9C935" />
+                        <rect x="92" y="29" width="22" height="8" rx="4" fill="#FFFFFF" />
+                        <path d="M122 24L142 64" stroke="#F9C935" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="136" cy="31" r="4" fill="#FDE047" />
+                      </svg>
+                    </div>
+                    <div class="relative z-10">
+                      <div class="text-lg font-extrabold">21,001</div>
+                      <div class="text-[10px] text-white/75 mt-0.5">82.26% Comp · ₹140.6 avg</div>
+                    </div>
+                  </div>
+
+                  <!-- Auto Fleet Card -->
+                  <div class="fin-hero-orange p-3.5 flex flex-col justify-between min-h-[175px] relative overflow-hidden">
+                    <div class="flex items-center justify-between relative z-10">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#141416] text-[#F9C935]">Auto Fleet</span>
+                      <span class="text-xs font-extrabold text-[#141416]">30.0%</span>
+                    </div>
+                    <div class="w-full h-[84px] my-1.5 rounded-xl overflow-hidden bg-[#141416]/10 flex items-center justify-center relative z-10 p-2">
+                      <!-- Crisp Rapido Yellow & Charcoal Auto-Rickshaw Illustration -->
+                      <svg viewBox="0 0 180 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rapido Auto">
+                        <path d="M36 58V30C36 21 43 15 52 15H114C122 15 128 20 130 28L142 58H36Z" fill="#141416" />
+                        <path d="M44 23H80V44H44V23Z" fill="#F9C935" />
+                        <path d="M86 23H114L122 44H86V23Z" fill="#FDE047" />
+                        <rect x="32" y="46" width="114" height="14" rx="5" fill="#141416" />
+                        <rect x="44" y="49" width="88" height="5" rx="2.5" fill="#F9C935" />
+                        <circle cx="52" cy="66" r="14" fill="#141416" stroke="#FDE047" stroke-width="3" />
+                        <circle cx="52" cy="66" r="5" fill="#F9C935" />
+                        <circle cx="130" cy="66" r="14" fill="#141416" stroke="#FDE047" stroke-width="3" />
+                        <circle cx="130" cy="66" r="5" fill="#F9C935" />
+                        <circle cx="144" cy="48" r="3.5" fill="#FFFFFF" />
+                      </svg>
+                    </div>
+                    <div class="relative z-10">
+                      <div class="text-lg font-extrabold text-[#141416]">8,999</div>
+                      <div class="text-[10px] font-semibold text-[#141416]/85 mt-0.5">81.85% Comp · ₹138.3 avg</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 8 Cols: Attribution & Rebooking Diagnostic Table + Chart (Mirrors "Recent Activities") -->
+            <div class="fin-card p-5 lg:col-span-8 flex flex-col justify-between">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold">Funnel Attribution &amp; 5-Minute Rebooking Ledger</h3>
+                  <p class="text-xs text-[var(--text-muted)]">
+                    Only 0.05% of customer cancels rebook within 5 mins—confirming permanent session abandonment
+                  </p>
+                </div>
+                <span class="fin-subcard px-3 py-1.5 text-xs font-bold">Q1 &amp; Q2 Findings</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+                      <th class="py-2.5 px-3 rounded-l-xl font-bold">Outcome / Actor</th>
+                      <th class="py-2.5 px-3 font-bold">Bookings</th>
+                      <th class="py-2.5 px-3 font-bold">Share</th>
+                      <th class="py-2.5 px-3 font-bold">Gross GMV</th>
+                      <th class="py-2.5 px-3 font-bold">5m Rebook</th>
+                      <th class="py-2.5 px-3 rounded-r-xl font-bold">Operational Signal</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border-soft)]">
+                    <tr>
+                      <td class="py-3 px-3 font-bold">Completed Rides</td>
+                      <td id="tbl-comp-n" class="py-3 px-3 font-semibold">24,641</td>
+                      <td id="tbl-comp-pct" class="py-3 px-3">82.14%</td>
+                      <td id="tbl-comp-gmv" class="py-3 px-3 font-bold">₹34,47,120</td>
+                      <td class="py-3 px-3">0.04%</td>
+                      <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-emerald-600"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Realized</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-bold">Customer Cancelled</td>
+                      <td id="tbl-cust-n" class="py-3 px-3 font-semibold">2,113</td>
+                      <td id="tbl-cust-pct" class="py-3 px-3">7.04%</td>
+                      <td id="tbl-cust-gmv" class="py-3 px-3 font-bold text-amber-600">₹2,96,454</td>
+                      <td class="py-3 px-3">0.05%</td>
+                      <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-amber-600"><span class="w-1.5 h-1.5 rounded-full bg-[#F9C935] ring-1 ring-[#141416]/30"></span>ETA / Wait Friction</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-bold">Driver Cancelled</td>
+                      <td id="tbl-drv-n" class="py-3 px-3 font-semibold">1,446</td>
+                      <td id="tbl-drv-pct" class="py-3 px-3">4.82%</td>
+                      <td id="tbl-drv-gmv" class="py-3 px-3 font-bold text-amber-600">₹2,01,709</td>
+                      <td class="py-3 px-3">0.07%</td>
+                      <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-amber-600"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Supply Churn</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-bold">Incomplete Trips</td>
+                      <td id="tbl-inc-n" class="py-3 px-3 font-semibold">1,800</td>
+                      <td id="tbl-inc-pct" class="py-3 px-3">6.00%</td>
+                      <td id="tbl-inc-gmv" class="py-3 px-3 font-bold text-red-600">₹2,51,906</td>
+                      <td class="py-3 px-3">0.06%</td>
+                      <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-red-600"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>61% Preventable</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 2: OPERATIONAL HOTSPOTS, TAT & INCOMPLETE REASONS (Q3 & Q4)  -->
+        <!-- ================================================================= -->
+        <section id="page2" class="dashboard-page hidden space-y-5">
+
+          <!-- Top 4 KPI Cards (Finexy 4-up style with valid IDs for live filtering) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="fin-hero-orange p-5">
+              <div class="text-xs font-bold text-[#141416]/85">Preventable Incomplete Trips</div>
+              <div id="p2-hero-prev" class="text-3xl font-extrabold text-[#141416] mt-2">1,098 trips</div>
+              <div class="text-xs font-semibold text-[#141416]/85 mt-1.5">61.0% of incomplete · ₹1.55L GMV</div>
+            </div>
+
+            <div class="fin-card p-5">
+              <div class="text-xs font-semibold text-[var(--text-muted)]">Mean Vehicle TAT (V_TAT)</div>
+              <div id="p2-vtat" class="text-3xl font-extrabold mt-2">16.96 min</div>
+              <div class="text-xs text-[var(--text-muted)] mt-1.5">Median: 17.0m · P90: 27.0m</div>
+            </div>
+
+            <div class="fin-card p-5">
+              <div class="text-xs font-semibold text-[var(--text-muted)]">Mean Customer TAT (C_TAT)</div>
+              <div id="p2-ctat" class="text-3xl font-extrabold mt-2">22.04 min</div>
+              <div class="text-xs text-amber-600 font-semibold mt-1.5">Median: 22.0m · P90: 36.0m</div>
+            </div>
+
+            <div class="fin-card p-5">
+              <div id="p2-hub-title" class="text-xs font-semibold text-[var(--text-muted)]">Hub Failure Spread</div>
+              <div id="p2-hub-val" class="text-3xl font-extrabold mt-2">17.4–18.3%</div>
+              <div id="p2-hub-sub" class="text-xs text-[var(--text-muted)] mt-1.5">Pune highest (18.27%) · BLR lowest</div>
+            </div>
+          </div>
+
+          <!-- 2-IN-A-ROW RESPONSIVE CHART GRID (4 Charts Arranged in 2 Clean Pairs) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Chart 1 (Row 1, Left): City Hub Demand Volume vs. Failure Rate -->
+            <div class="fin-card p-5 flex flex-col justify-between">
+              <div class="mb-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-sm font-extrabold">City Hub Demand vs. Failure Rate (%)</h2>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#F9C935] text-[#141416]">CLICK TO FILTER</span>
+                </div>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                  Bookings volume vs. total non-completion rate across all 5 hubs
+                </p>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartCityBenchmark"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 2 (Row 1, Right): Pickup Hubs Failure Breakdown -->
+            <div class="fin-card p-5 flex flex-col justify-between">
+              <div class="mb-3">
+                <h2 class="text-sm font-extrabold">Hub Failure Attribution (0.85 pp Narrow Band)</h2>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                  Stacked Customer Cancel %, Driver Cancel %, and Incomplete % by city
+                </p>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartHubsFinexy"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 3 (Row 2, Left): Incomplete Trip Root Causes -->
+            <div class="fin-card p-5 flex flex-col justify-between">
+              <div class="mb-3">
+                <h2 class="text-sm font-extrabold">Root Causes of 1,800 Mid-Trip Incomplete Rides</h2>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                  Yellow bars highlight controllable technical &amp; dispatch drops (1,098 trips)
+                </p>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartIncompleteFinexy"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 4 (Row 2, Right): Payment Channel Failure Comparison -->
+            <div class="fin-card p-5 flex flex-col justify-between">
+              <div class="mb-3">
+                <h2 class="text-sm font-extrabold">Payment Channel Failure Comparison</h2>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                  UPI (49.9%) at 17.88% failure; Wallet highest (18.41%); Cash lowest (17.08%)
+                </p>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartPaymentsFinexy"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width Trend Row: Intraday Daypart Performance -->
+          <div class="fin-card p-5">
+            <div class="mb-3">
+              <h2 class="text-sm font-extrabold">Intraday Daypart Stability (Evening Peak 17–21h = 18.03%)</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                Total failure rate &amp; driver cancellation rate across all 5 daily operational windows
+              </p>
+            </div>
+            <div class="chart-box" style="height: 220px;">
+              <canvas id="chartDaypartsFinexy"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 3: GMV RECOVERY, COHORT PARETO & FARE-PER-KM (Q5, Q6 & Q7)   -->
+        <!-- ================================================================= -->
+        <section id="page3" class="dashboard-page hidden space-y-5">
+
+          <!-- Interactive Recovery Simulator Strip -->
+          <div class="fin-card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F9C935] text-[#141416]">GMV Recovery Simulator</span>
+              <p class="text-xs text-[var(--text-muted)] mt-1">
+                Addressable Operational Pool: <strong id="p3-pool-text" class="text-[var(--text-main)]">₹5,04,923.09 / mo</strong>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-scen="15" class="scen-pill px-4 py-1.5 rounded-full text-xs font-bold fin-subcard hover:border-[#F9C935] transition">
+                Conservative (15%)
+              </button>
+              <button type="button" data-scen="25" class="scen-pill px-4 py-1.5 rounded-full text-xs font-bold bg-[#141416] text-[#F9C935] transition">
+                Moderate (25%)
+              </button>
+              <button type="button" data-scen="35" class="scen-pill px-4 py-1.5 rounded-full text-xs font-bold fin-subcard hover:border-[#F9C935] transition">
+                Stretch (35%)
+              </button>
+            </div>
+          </div>
+
+          <!-- Top 4 Unit-Economics KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="fin-hero-orange p-5">
+              <div class="text-xs font-bold text-[#141416]/85">Projected Monthly GMV Recovery</div>
+              <div id="p3-rec-mo" class="text-3xl font-extrabold text-[#141416] mt-2">₹1.26L</div>
+              <div id="p3-rec-yr" class="text-xs font-semibold text-[#141416]/85 mt-1.5">₹15.15L annualized upside</div>
+            </div>
+
+            <div class="fin-card p-5">
+              <div class="text-xs font-semibold text-[var(--text-muted)]">Total Monthly Lost GMV</div>
+              <div id="p3-lost-total" class="text-3xl font-extrabold mt-2">₹7.50L</div>
+              <div id="p3-lost-sub" class="text-xs text-red-600 font-semibold mt-1.5">₹7,50,068.94 across 5,359 rides</div>
+            </div>
+
+            <div class="fin-card p-5">
+              <div class="text-xs font-semibold text-[var(--text-muted)]">Top 20% Cohort Concentration</div>
+              <div class="text-3xl font-extrabold mt-2">92.2% / 43.9%</div>
+              <div class="text-xs text-[var(--text-muted)] mt-1.5">Rider cancels / Driver cancels</div>
+            </div>
+
+            <div class="fin-card p-5">
+              <div class="text-xs font-semibold text-[var(--text-muted)]">Core Median Fare / KM</div>
+              <div id="p3-fpk-val" class="text-3xl font-extrabold mt-2">₹10.20</div>
+              <div class="text-xs text-emerald-600 font-semibold mt-1.5">Bike ₹10.25 · Auto ₹10.06</div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Pareto Concentration Curve + Fare-per-KM Curve -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="fin-card p-5 lg:col-span-6">
+              <h2 class="text-sm font-extrabold">Pareto Concentration: Repeat-Cancelling Drivers &amp; Riders</h2>
+              <p class="text-xs text-[var(--text-muted)] mb-3">
+                Top 20% of drivers (180 of 900) drive 43.85% of driver cancels; 78.1% of riders never cancel
+              </p>
+              <div class="chart-box">
+                <canvas id="chartParetoFinexy"></canvas>
+              </div>
+            </div>
+
+            <div class="fin-card p-5 lg:col-span-6">
+              <h2 class="text-sm font-extrabold">Median Fare-per-KM by Distance Band (Base-Fare Floor Effect)</h2>
+              <p class="text-xs text-[var(--text-muted)] mb-3">
+                0–2 km minimum fare floors yield ~₹79/km (1,457 flagged outliers); core trips settle at ₹7–₹11/km
+              </p>
+              <div class="chart-box">
+                <canvas id="chartFpkFinexy"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: P1-P3 Executive Action Ledger -->
+          <div class="fin-card p-5 overflow-x-auto">
+            <h2 class="text-sm font-extrabold mb-3">Prioritized Leadership Action Plan (P1–P3 Execution Roadmap)</h2>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+                  <th class="py-2.5 px-3 rounded-l-xl font-bold">Priority</th>
+                  <th class="py-2.5 px-3 font-bold">Target Failure Cohort</th>
+                  <th class="py-2.5 px-3 font-bold">Monthly Lost GMV</th>
+                  <th class="py-2.5 px-3 rounded-r-xl font-bold">Recommended Product &amp; Ops Intervention</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-soft)]">
+                <tr>
+                  <td class="py-3 px-3 font-extrabold whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#F9C935] text-[#141416]">P1 · Supply</span></td>
+                  <td class="py-3 px-3 font-bold">Driver Cancellations (1,446 rides)</td>
+                  <td class="py-3 px-3 font-extrabold">₹2,01,709</td>
+                  <td class="py-3 px-3">Commitment scoring on top-quintile cancelling drivers (43.9% of driver cancels), upfront drop previews, and auto-reassignment when V_TAT stalls.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-extrabold whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#141416] text-[#F9C935]">P2 · Rider UX</span></td>
+                  <td class="py-3 px-3 font-bold">Customer Cancellations (2,113 rides)</td>
+                  <td class="py-3 px-3 font-extrabold">₹2,96,454</td>
+                  <td class="py-3 px-3">Live driver approach telemetry, ETA confidence badges, and dynamic cancellation grace-window nudges to curb permanent abandonment.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-extrabold text-emerald-600 whitespace-nowrap">P3 · Reliability</td>
+                  <td class="py-3 px-3 font-bold">Preventable Incomplete (1,098 rides)</td>
+                  <td class="py-3 px-3 font-extrabold">₹1,54,987</td>
+                  <td class="py-3 px-3">Offline trip-state caching (380 network drops), mandatory arrival PIN/OTP verification (356 no-shows), and auto-escalation for late drivers (362).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
       </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- INTERACTIVE DATA & CHART ENGINE -->
+  <!-- INTERACTIVE ENGINE -->
   <script>
-    // Exact pre-aggregated slices from rapido_july2025_cleaned.csv.gz (n = 30,000)
-    const DATASET_SLICES = {
+    const SLICES = {
       ALL_ALL: { total: 30000, completed: 24641, custCancel: 2113, drvCancel: 1446, incomplete: 1800, avgFare: 139.91, vTat: 16.96, cTat: 22.04 },
       Bike_ALL: { total: 21001, completed: 17275, custCancel: 1468, drvCancel: 1027, incomplete: 1231, avgFare: 140.62, vTat: 16.95, cTat: 22.01 },
       Auto_ALL: { total: 8999, completed: 7366, custCancel: 645, drvCancel: 419, incomplete: 569, avgFare: 138.25, vTat: 16.99, cTat: 22.11 },
@@ -646,471 +886,431 @@
       Bengaluru: 6038 / 30000
     };
 
-    const WEEKLY_BASE_DAILY = [975.4, 971.0, 960.0, 967.1, 961.7];
-    const WEEKLY_BASE_CANCEL = [11.79, 12.03, 12.04, 12.01, 10.88];
-    const WEEKLY_BASE_INC = [6.12, 6.18, 6.04, 5.91, 5.41];
-    const INCOMPLETE_SHARES = [380 / 1800, 367 / 1800, 362 / 1800, 356 / 1800, 335 / 1800];
+    const WEEKLY_COMP_BASE = [5605, 5559, 5505, 5557, 2415];
+    const WEEKLY_FAIL_BASE = [1223, 1238, 1215, 1213, 470];
+    const INC_REASON_SHARES = [380 / 1800, 367 / 1800, 362 / 1800, 356 / 1800, 335 / 1800];
 
-    const COLORS = {
-      blue: '#0077BB',
-      orange: '#EE7733',
-      teal: '#009988',
-      red: '#CC3311',
-      slate: '#64748B',
-      lightSlate: '#CBD5E1'
+    const PAGE_META = {
+      page1: {
+        title: 'Operations Overview, July 2025',
+        sub: 'Monitor ride completion health, diagnose 17.86% funnel leakage, and track recoverable GMV.'
+      },
+      page2: {
+        title: 'Operational Hotspots & TAT Friction',
+        sub: 'Inspect hub-level failure parity, turnaround times (V_TAT / C_TAT), and incomplete trip root causes.'
+      },
+      page3: {
+        title: 'GMV Recovery & Unit Economics',
+        sub: 'Simulate recoverable GMV tiers, cohort Pareto concentration, and distance-band fare consistency.'
+      }
     };
 
     let charts = {};
-    let currentRecoveryPct = 25;
+    let currentScen = 25;
 
-    function getFilteredMetrics() {
+    const HUB_GEO_DATA = [
+      { name: 'Delhi', bookings: 6092, failPct: 17.83, compPct: 82.17, vTat: 16.92 },
+      { name: 'Hyderabad', bookings: 6052, failPct: 17.99, compPct: 82.01, vTat: 17.06 },
+      { name: 'Bengaluru', bookings: 6038, failPct: 17.42, compPct: 82.58, vTat: 17.10 },
+      { name: 'Chennai', bookings: 5928, failPct: 17.81, compPct: 82.19, vTat: 16.76 },
+      { name: 'Pune', bookings: 5890, failPct: 18.27, compPct: 81.73, vTat: 16.92 }
+    ];
+
+    function updateHubHighlight() {
+      if (!charts.cityBenchmark) return;
+      const selectedCity = document.getElementById('filterCity').value;
+      charts.cityBenchmark.data.datasets[0].backgroundColor = HUB_GEO_DATA.map(h =>
+        selectedCity === 'ALL' || selectedCity === h.name ? '#141416' : 'rgba(20, 20, 22, 0.25)'
+      );
+      charts.cityBenchmark.update();
+    }
+
+    function updateMapThemeAndHighlight() {
+      if (!hubMap) return;
+      const isDark = document.body.classList.contains('dark-theme');
+      const newUrl = isDark
+        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+      if (hubTileLayer) hubTileLayer.setUrl(newUrl);
+
+      const selectedCity = document.getElementById('filterCity').value;
+      HUB_GEO_DATA.forEach(hub => {
+        const m = hubMarkers[hub.name];
+        if (!m) return;
+        const isSelected = selectedCity === hub.name;
+        m.setStyle({
+          radius: isSelected ? 19 : 14,
+          fillColor: isSelected ? '#141416' : '#F9C935',
+          color: isSelected ? '#F9C935' : '#141416',
+          weight: isSelected ? 3.5 : 2.5,
+          fillOpacity: selectedCity === 'ALL' || isSelected ? 0.92 : 0.45
+        });
+      });
+    }
+
+    function getSlice() {
       const veh = document.getElementById('filterVehicle').value;
       const city = document.getElementById('filterCity').value;
       const key = `${veh}_${city}`;
-      if (DATASET_SLICES[key]) {
-        return { ...DATASET_SLICES[key], veh, city };
-      }
-      // Proportional cross-filter estimate when both Vehicle and City are selected
-      const vehBase = DATASET_SLICES[`${veh}_ALL`];
-      const cityBase = DATASET_SLICES[`ALL_${city}`];
-      const share = CITY_SHARES[city];
-      const total = Math.round(vehBase.total * share);
-      const custCancel = Math.round(total * (cityBase.custCancel / cityBase.total) * (vehBase.custCancel / vehBase.total) / (2113 / 30000));
-      const drvCancel = Math.round(total * (cityBase.drvCancel / cityBase.total) * (vehBase.drvCancel / vehBase.total) / (1446 / 30000));
-      const incomplete = Math.round(total * (cityBase.incomplete / cityBase.total) * (vehBase.incomplete / vehBase.total) / (1800 / 30000));
+      if (SLICES[key]) return { ...SLICES[key], veh, city };
+
+      const vb = SLICES[`${veh}_ALL`];
+      const cb = SLICES[`ALL_${city}`];
+      const total = Math.round(vb.total * CITY_SHARES[city]);
+      const custCancel = Math.round(total * (cb.custCancel / cb.total) * (vb.custCancel / vb.total) / (2113 / 30000));
+      const drvCancel = Math.round(total * (cb.drvCancel / cb.total) * (vb.drvCancel / vb.total) / (1446 / 30000));
+      const incomplete = Math.round(total * (cb.incomplete / cb.total) * (vb.incomplete / vb.total) / (1800 / 30000));
       const completed = total - custCancel - drvCancel - incomplete;
-      return {
-        total,
-        completed,
-        custCancel,
-        drvCancel,
-        incomplete,
-        avgFare: vehBase.avgFare,
-        vTat: cityBase.vTat,
-        cTat: cityBase.cTat,
-        veh,
-        city
-      };
+      return { total, completed, custCancel, drvCancel, incomplete, avgFare: vb.avgFare, vTat: cb.vTat, cTat: cb.cTat, veh, city };
     }
 
-    function applyAllFilters() {
-      const m = getFilteredMetrics();
+    function createDiagonalPattern(ctx, bgHex, stripeHex) {
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = 12;
+      pCanvas.height = 12;
+      const pctx = pCanvas.getContext('2d');
+      pctx.fillStyle = bgHex;
+      pctx.fillRect(0, 0, 12, 12);
+      pctx.strokeStyle = stripeHex;
+      pctx.lineWidth = 2.5;
+      pctx.beginPath();
+      pctx.moveTo(-2, 12);
+      pctx.lineTo(12, -2);
+      pctx.moveTo(0, 14);
+      pctx.lineTo(14, 0);
+      pctx.stroke();
+      return ctx.createPattern(pCanvas, 'repeat');
+    }
+
+    function refreshAll() {
+      const m = getSlice();
       const scale = m.total / 30000;
       const totalCancel = m.custCancel + m.drvCancel;
-      const compRate = ((m.completed / m.total) * 100).toFixed(2);
-      const cancelRate = ((totalCancel / m.total) * 100).toFixed(2);
-      const incRate = ((m.incomplete / m.total) * 100).toFixed(2);
-      const dailyRate = (m.total / 31).toFixed(1);
+      const compPct = ((m.completed / m.total) * 100).toFixed(2);
+      const cancelPct = ((totalCancel / m.total) * 100).toFixed(2);
+      const incPct = ((m.incomplete / m.total) * 100).toFixed(2);
 
-      // Update Active Filter Badge
-      const vehLabel = m.veh === 'ALL' ? 'All Vehicles' : m.veh;
-      const cityLabel = m.city === 'ALL' ? 'All Hubs' : m.city;
-      const badge = document.getElementById('activeSliceBadge');
-      badge.textContent = `Slice: ${vehLabel} · ${cityLabel} (n = ${m.total.toLocaleString()})`;
-      badge.className = (m.veh !== 'ALL' || m.city !== 'ALL')
-        ? 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-[#0077BB] border border-sky-300'
-        : 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+      // Update Sidebar Slice Indicator
+      const vTxt = m.veh === 'ALL' ? 'All Vehicles' : `${m.veh} Fleet`;
+      const cTxt = m.city === 'ALL' ? 'All 5 Hubs' : `${m.city} Hub`;
+      document.getElementById('sidebarSliceLabel').textContent = `${vTxt} · ${cTxt}`;
+      document.getElementById('sidebarSliceCount').textContent = `${m.total.toLocaleString()} audited rides`;
 
-      // --- PAGE 1 KPIs & CHARTS ---
-      document.getElementById('p1-kpi-comp-rate').textContent = `${compRate}%`;
-      document.getElementById('p1-kpi-comp-count').textContent = `${m.completed.toLocaleString()} completed rides`;
-      document.getElementById('p1-kpi-cancel-rate').textContent = `${cancelRate}%`;
-      document.getElementById('p1-kpi-cancel-count').textContent = `${totalCancel.toLocaleString()} cancelled rides`;
-      document.getElementById('p1-kpi-inc-rate').textContent = `${incRate}%`;
-      document.getElementById('p1-kpi-inc-count').textContent = `${m.incomplete.toLocaleString()} mid-trip drops`;
-      document.getElementById('p1-kpi-daily-rate').textContent = `${dailyRate} / day`;
-      document.getElementById('p1-kpi-total-count').textContent = `${m.total.toLocaleString()} total bookings`;
+      // Exact or scaled GMV
+      const isFull = m.veh === 'ALL' && m.city === 'ALL';
+      const compGmv = isFull ? 3447119.61 : m.completed * m.avgFare;
+      const custGmv = isFull ? 296453.85 : m.custCancel * m.avgFare;
+      const drvGmv = isFull ? 201709.43 : m.drvCancel * m.avgFare;
+      const incGmv = isFull ? 251905.66 : m.incomplete * m.avgFare;
+      const lostGmv = custGmv + drvGmv + incGmv;
+      const pool = isFull ? 504923.09 : drvGmv + incGmv * 0.61 + custGmv * 0.50;
 
-      if (charts.weeklyTrend) {
-        const cancelRatio = (totalCancel / m.total) / (3559 / 30000);
-        const incRatio = (m.incomplete / m.total) / (1800 / 30000);
-        charts.weeklyTrend.data.datasets[0].data = WEEKLY_BASE_DAILY.map(v => Number((v * scale).toFixed(1)));
-        charts.weeklyTrend.data.datasets[1].data = WEEKLY_BASE_CANCEL.map(v => Number((v * cancelRatio).toFixed(2)));
-        charts.weeklyTrend.data.datasets[2].data = WEEKLY_BASE_INC.map(v => Number((v * incRatio).toFixed(2)));
-        charts.weeklyTrend.options.scales.y.max = Math.max(150, Math.ceil((1200 * scale) / 50) * 50);
-        charts.weeklyTrend.update();
+      // Page 1 Updates
+      document.getElementById('p1-hero-gmv').textContent = `₹${compGmv.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('p1-comp-badge').textContent = `▲ ${compPct}% completed`;
+      document.getElementById('p1-mini-comp').textContent = m.completed.toLocaleString();
+      document.getElementById('p1-mini-canc').textContent = totalCancel.toLocaleString();
+      document.getElementById('p1-mini-inc').textContent = m.incomplete.toLocaleString();
+
+      document.getElementById('p1-card-lostgmv').textContent = `₹${(lostGmv / 1e5).toFixed(2)}L`;
+      document.getElementById('p1-card-cust').textContent = m.custCancel.toLocaleString();
+      document.getElementById('p1-card-cust-pct').textContent = `${((m.custCancel / m.total) * 100).toFixed(2)}% of bookings`;
+      document.getElementById('p1-card-drv').textContent = m.drvCancel.toLocaleString();
+      document.getElementById('p1-card-drv-pct').textContent = `${((m.drvCancel / m.total) * 100).toFixed(2)}% of bookings`;
+      document.getElementById('p1-card-daily').textContent = (m.total / 31).toFixed(1);
+
+      const slaBar = document.getElementById('p1-sla-bar');
+      const slaActual = document.getElementById('p1-sla-actual');
+      if (slaBar) slaBar.style.width = `${Math.min(100, Number(compPct))}%`;
+      if (slaActual) slaActual.textContent = `${compPct}%`;
+
+      document.getElementById('tbl-comp-n').textContent = m.completed.toLocaleString();
+      document.getElementById('tbl-comp-pct').textContent = `${compPct}%`;
+      document.getElementById('tbl-comp-gmv').textContent = `₹${Math.round(compGmv).toLocaleString('en-IN')}`;
+      document.getElementById('tbl-cust-n').textContent = m.custCancel.toLocaleString();
+      document.getElementById('tbl-cust-pct').textContent = `${((m.custCancel / m.total) * 100).toFixed(2)}%`;
+      document.getElementById('tbl-cust-gmv').textContent = `₹${Math.round(custGmv).toLocaleString('en-IN')}`;
+      document.getElementById('tbl-drv-n').textContent = m.drvCancel.toLocaleString();
+      document.getElementById('tbl-drv-pct').textContent = `${((m.drvCancel / m.total) * 100).toFixed(2)}%`;
+      document.getElementById('tbl-drv-gmv').textContent = `₹${Math.round(drvGmv).toLocaleString('en-IN')}`;
+      document.getElementById('tbl-inc-n').textContent = m.incomplete.toLocaleString();
+      document.getElementById('tbl-inc-pct').textContent = `${incPct}%`;
+      document.getElementById('tbl-inc-gmv').textContent = `₹${Math.round(incGmv).toLocaleString('en-IN')}`;
+
+      if (charts.weeklyStacked) {
+        charts.weeklyStacked.data.datasets[0].data = WEEKLY_COMP_BASE.map(v => Math.round(v * scale));
+        charts.weeklyStacked.data.datasets[1].data = WEEKLY_FAIL_BASE.map(v => Math.round(v * scale));
+        charts.weeklyStacked.update();
       }
 
-      if (charts.actorAttribution) {
-        charts.actorAttribution.data.labels = [
-          `Completed (${compRate}%)`,
-          `Customer Cancel (${((m.custCancel / m.total) * 100).toFixed(2)}%)`,
-          `Driver Cancel (${((m.drvCancel / m.total) * 100).toFixed(2)}%)`,
-          `Incomplete Trip (${incRate}%)`
-        ];
-        charts.actorAttribution.data.datasets[0].data = [m.completed, m.custCancel, m.drvCancel, m.incomplete];
-        charts.actorAttribution.update();
-      }
-
-      if (charts.vehicleSplit) {
-        const bikeAlpha = m.veh === 'Auto' ? 0.25 : 1.0;
-        const autoAlpha = m.veh === 'Bike' ? 0.25 : 1.0;
-        charts.vehicleSplit.data.datasets[0].backgroundColor = [`rgba(238,119,51,${bikeAlpha})`, `rgba(238,119,51,${autoAlpha})`];
-        charts.vehicleSplit.data.datasets[1].backgroundColor = [`rgba(0,119,187,${bikeAlpha})`, `rgba(0,119,187,${autoAlpha})`];
-        charts.vehicleSplit.data.datasets[2].backgroundColor = [`rgba(204,51,17,${bikeAlpha})`, `rgba(204,51,17,${autoAlpha})`];
-        charts.vehicleSplit.update();
-      }
-
-      // --- PAGE 2 KPIs & CHARTS ---
-      document.getElementById('p2-kpi-vtat').textContent = `${m.vTat.toFixed(2)} min`;
-      document.getElementById('p2-kpi-ctat').textContent = `${m.cTat.toFixed(2)} min`;
-      const prevIncCount = Math.round(m.incomplete * 0.61);
-      document.getElementById('p2-kpi-prev-count').textContent = `${prevIncCount.toLocaleString()} trips`;
-      document.getElementById('p2-kpi-prev-sub').textContent = `61.0% of ${m.incomplete.toLocaleString()} incomplete`;
-
+      // Page 2 Updates
+      document.getElementById('p2-hero-prev').textContent = `${Math.round(m.incomplete * 0.61).toLocaleString()} trips`;
+      document.getElementById('p2-vtat').textContent = `${m.vTat.toFixed(2)} min`;
+      document.getElementById('p2-ctat').textContent = `${m.cTat.toFixed(2)} min`;
       if (m.city !== 'ALL') {
-        const hubFail = (((totalCancel + m.incomplete) / m.total) * 100).toFixed(2);
-        document.getElementById('p2-kpi-hub-label').textContent = `${m.city} Failure Rate`;
-        document.getElementById('p2-kpi-hub-rate').textContent = `${hubFail}%`;
-        document.getElementById('p2-kpi-hub-sub').textContent = `Selected hub (${m.total.toLocaleString()} trips)`;
+        const failRate = (((totalCancel + m.incomplete) / m.total) * 100).toFixed(2);
+        document.getElementById('p2-hub-title').textContent = `${m.city} Hub Failure Rate`;
+        document.getElementById('p2-hub-val').textContent = `${failRate}%`;
+        document.getElementById('p2-hub-sub').textContent = `${m.total.toLocaleString()} bookings in ${m.city}`;
       } else {
-        document.getElementById('p2-kpi-hub-label').textContent = 'Top Hub Failure Rate';
-        document.getElementById('p2-kpi-hub-rate').textContent = '18.27%';
-        document.getElementById('p2-kpi-hub-sub').textContent = 'Pune (vs. 17.42% Bengaluru)';
+        document.getElementById('p2-hub-title').textContent = 'Hub Failure Spread';
+        document.getElementById('p2-hub-val').textContent = '17.4–18.3%';
+        document.getElementById('p2-hub-sub').textContent = 'Pune highest (18.27%) · BLR lowest';
       }
 
-      if (charts.pickupHubs) {
-        const cities = ['Pune', 'Hyderabad', 'Delhi', 'Chennai', 'Bengaluru'];
-        charts.pickupHubs.data.datasets[0].backgroundColor = cities.map(c => (m.city === 'ALL' || m.city === c) ? COLORS.orange : 'rgba(238,119,51,0.22)');
-        charts.pickupHubs.data.datasets[1].backgroundColor = cities.map(c => (m.city === 'ALL' || m.city === c) ? COLORS.blue : 'rgba(0,119,187,0.22)');
-        charts.pickupHubs.data.datasets[2].backgroundColor = cities.map(c => (m.city === 'ALL' || m.city === c) ? COLORS.red : 'rgba(204,51,17,0.22)');
-        charts.pickupHubs.update();
+      if (charts.incompleteFinexy) {
+        charts.incompleteFinexy.data.datasets[0].data = INC_REASON_SHARES.map(s => Math.round(m.incomplete * s));
+        charts.incompleteFinexy.update();
       }
 
-      if (charts.incompleteReasons) {
-        const incCounts = INCOMPLETE_SHARES.map(s => Math.round(m.incomplete * s));
-        charts.incompleteReasons.data.labels = [
-          `Network issue (${incCounts[0]} · ₹${((incCounts[0] * m.avgFare) / 1000).toFixed(1)}K)`,
-          `Customer cancelled early (${incCounts[1]} · ₹${((incCounts[1] * m.avgFare) / 1000).toFixed(1)}K)`,
-          `Driver delayed (${incCounts[2]} · ₹${((incCounts[2] * m.avgFare) / 1000).toFixed(1)}K)`,
-          `Customer not found (${incCounts[3]} · ₹${((incCounts[3] * m.avgFare) / 1000).toFixed(1)}K)`,
-          `Weather issue (${incCounts[4]} · ₹${((incCounts[4] * m.avgFare) / 1000).toFixed(1)}K)`
-        ];
-        charts.incompleteReasons.data.datasets[0].data = incCounts;
-        charts.incompleteReasons.options.scales.x.max = Math.max(50, Math.ceil((Math.max(...incCounts) * 1.15) / 10) * 10);
-        charts.incompleteReasons.update();
-      }
+      // Page 3 Updates
+      document.getElementById('p3-pool-text').textContent = `₹${pool.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / mo`;
+      document.getElementById('p3-lost-total').textContent = `₹${(lostGmv / 1e5).toFixed(2)}L`;
+      document.getElementById('p3-lost-sub').textContent = `₹${Math.round(lostGmv).toLocaleString('en-IN')} across ${(totalCancel + m.incomplete).toLocaleString()} rides`;
+      document.getElementById('p3-fpk-val').textContent = m.veh === 'Bike' ? '₹10.25' : m.veh === 'Auto' ? '₹10.06' : '₹10.20';
 
-      // --- PAGE 3 GMV & UNIT ECONOMICS ---
-      const realizedGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 3447119.61 : m.completed * m.avgFare;
-      const custCancelGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 296453.85 : m.custCancel * m.avgFare;
-      const drvCancelGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 201709.43 : m.drvCancel * m.avgFare;
-      const incGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 251905.66 : m.incomplete * m.avgFare;
-      const totalLostGmv = custCancelGmv + drvCancelGmv + incGmv;
-      const addressablePool = (m.veh === 'ALL' && m.city === 'ALL')
-        ? 504923.09
-        : drvCancelGmv + (incGmv * 0.61) + (custCancelGmv * 0.50);
-
-      document.getElementById('p3-kpi-realized-gmv').textContent = `₹${(realizedGmv / 1e5).toFixed(2)}L`;
-      document.getElementById('p3-kpi-realized-exact').textContent = `₹${realizedGmv.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${compRate}%)`;
-      document.getElementById('p3-kpi-avg-fare').textContent = `Avg ₹${m.avgFare.toFixed(2)}/ride`;
-
-      document.getElementById('p3-kpi-lost-gmv').textContent = `₹${(totalLostGmv / 1e5).toFixed(2)}L`;
-      document.getElementById('p3-kpi-lost-exact').textContent = `₹${totalLostGmv.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('p3-kpi-lost-annual').textContent = `₹${((totalLostGmv * 12) / 1e5).toFixed(1)}L/yr run-rate`;
-      document.getElementById('p3-addressable-pool').textContent = `₹${addressablePool.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo`;
-
-      if (m.veh === 'Bike') {
-        document.getElementById('p3-kpi-fpk').textContent = '₹10.25';
-        document.getElementById('p3-kpi-fpk-sub').textContent = 'Bike core median (n=19,978)';
-      } else if (m.veh === 'Auto') {
-        document.getElementById('p3-kpi-fpk').textContent = '₹10.06';
-        document.getElementById('p3-kpi-fpk-sub').textContent = 'Auto core median (n=8,565)';
-      } else {
-        document.getElementById('p3-kpi-fpk').textContent = '₹10.20';
-        document.getElementById('p3-kpi-fpk-sub').textContent = 'Bike ₹10.25 · Auto ₹10.06';
-      }
-
-      if (charts.farePerKm) {
-        const bAlpha = m.veh === 'Auto' ? 0.22 : 1.0;
-        const aAlpha = m.veh === 'Bike' ? 0.22 : 1.0;
-        charts.farePerKm.data.datasets[0].backgroundColor = `rgba(0,119,187,${bAlpha})`;
-        charts.farePerKm.data.datasets[1].backgroundColor = `rgba(238,119,51,${aAlpha})`;
-        charts.farePerKm.update();
-      }
-
-      updateRecoverySimulator(currentRecoveryPct, { realizedGmv, custCancelGmv, incGmv, drvCancelGmv, addressablePool });
+      updateScenario(currentScen, pool);
+      updateHubHighlight();
     }
 
-    function updateRecoverySimulator(pct, cachedGmv = null) {
-      currentRecoveryPct = pct;
-      let realizedGmv = 3447119.61;
-      let custCancelGmv = 296453.85;
-      let incGmv = 251905.66;
-      let drvCancelGmv = 201709.43;
-      let addressablePool = 504923.09;
-
-      if (cachedGmv) {
-        ({ realizedGmv, custCancelGmv, incGmv, drvCancelGmv, addressablePool } = cachedGmv);
+    function updateScenario(pct, customPool = null) {
+      currentScen = pct;
+      let pool = 504923.09;
+      if (customPool !== null) {
+        pool = customPool;
       } else {
-        const m = getFilteredMetrics();
+        const m = getSlice();
         if (!(m.veh === 'ALL' && m.city === 'ALL')) {
-          realizedGmv = m.completed * m.avgFare;
-          custCancelGmv = m.custCancel * m.avgFare;
-          drvCancelGmv = m.drvCancel * m.avgFare;
-          incGmv = m.incomplete * m.avgFare;
-          addressablePool = drvCancelGmv + (incGmv * 0.61) + (custCancelGmv * 0.50);
+          pool = m.drvCancel * m.avgFare + (m.incomplete * m.avgFare) * 0.61 + (m.custCancel * m.avgFare) * 0.50;
         }
       }
+      const mo = pool * (pct / 100);
+      const yr = mo * 12;
+      document.getElementById('p3-rec-mo').textContent = `₹${(mo / 1e5).toFixed(2)}L`;
+      document.getElementById('p3-rec-yr').textContent = `₹${(yr / 1e5).toFixed(2)}L annualized upside`;
 
-      const monthlyRec = addressablePool * (pct / 100);
-      const annualRec = monthlyRec * 12;
-
-      document.getElementById('p3-kpi-monthly-rec').textContent = `₹${(monthlyRec / 1e5).toFixed(2)}L`;
-      document.getElementById('p3-kpi-monthly-exact').textContent = `₹${monthlyRec.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / mo`;
-      document.getElementById('p3-kpi-annual-rec').textContent = `₹${(annualRec / 1e5).toFixed(2)}L / yr`;
-
-      document.querySelectorAll('.scen-btn').forEach(btn => {
-        if (Number(btn.dataset.scenario) === pct) {
-          btn.className = 'scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0077BB] text-white shadow-sm transition';
-        } else {
-          btn.className = 'scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition';
-        }
+      document.querySelectorAll('.scen-pill').forEach(btn => {
+        const active = Number(btn.dataset.scen) === pct;
+        btn.className = active
+          ? 'scen-pill px-4 py-1.5 rounded-full text-xs font-bold bg-[#141416] text-[#F9C935] transition'
+          : 'scen-pill px-4 py-1.5 rounded-full text-xs font-bold fin-subcard hover:border-[#F9C935] transition';
       });
-
-      if (charts.gmvBreakdown) {
-        const vals = [
-          Number((realizedGmv / 1e5).toFixed(2)),
-          Number((custCancelGmv / 1e5).toFixed(2)),
-          Number((incGmv / 1e5).toFixed(2)),
-          Number((drvCancelGmv / 1e5).toFixed(2)),
-          Number((monthlyRec / 1e5).toFixed(2))
-        ];
-        charts.gmvBreakdown.data.datasets[0].data = vals;
-        charts.gmvBreakdown.options.scales.y.max = Math.max(5, Math.ceil((Math.max(...vals) * 1.15) / 5) * 5);
-        charts.gmvBreakdown.update();
-      }
     }
 
     function switchPage(pageId) {
       document.querySelectorAll('.dashboard-page').forEach(sec => {
         sec.classList.toggle('hidden', sec.id !== pageId);
       });
-      document.querySelectorAll('.page-tab').forEach(tab => {
-        const active = tab.dataset.page === pageId;
-        tab.className = active
-          ? 'page-tab tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2'
-          : 'page-tab tab-inactive border border-slate-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2';
+
+      // Update Sidebar buttons
+      document.querySelectorAll('.nav-item-btn').forEach(btn => {
+        const active = btn.dataset.page === pageId;
+        btn.classList.toggle('active', active);
+        if (!active) {
+          btn.classList.add('text-[var(--text-muted)]');
+        } else {
+          btn.classList.remove('text-[var(--text-muted)]');
+        }
       });
-      // Trigger resize for hidden canvases now visible
+
+      // Update Top Pill buttons
+      document.querySelectorAll('.top-pill-tab').forEach(btn => {
+        const active = btn.dataset.page === pageId;
+        btn.className = active
+          ? 'top-pill-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#141416] text-[#F9C935] transition'
+          : 'top-pill-tab px-4 py-1.5 rounded-full text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition';
+      });
+
+      document.getElementById('pageHeroTitle').textContent = PAGE_META[pageId].title;
+      document.getElementById('pageHeroSubtitle').textContent = PAGE_META[pageId].sub;
+
       Object.values(charts).forEach(c => c && c.resize());
     }
 
     function initCharts() {
-      Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+      Chart.defaults.font.family = "'Plus Jakarta Sans', 'Inter', sans-serif";
       Chart.defaults.font.size = 11;
-      Chart.defaults.color = '#475569';
+      Chart.defaults.color = '#71717A';
 
-      // Page 1 Chart 1: Weekly Normalized Run-Rate & Failure %
-      charts.weeklyTrend = new Chart(document.getElementById('chartWeeklyTrend'), {
+      // Page 2 City Hub Volume & Failure Combo Bar Chart (Replaces Map API)
+      charts.cityBenchmark = new Chart(document.getElementById('chartCityBenchmark'), {
         type: 'bar',
         data: {
-          labels: ['Week 1 (7d)', 'Week 2 (7d)', 'Week 3 (7d)', 'Week 4 (7d)', 'Week 5 (3d)'],
+          labels: HUB_GEO_DATA.map(h => h.name),
           datasets: [
             {
               type: 'bar',
-              label: 'Avg Bookings / Day',
-              data: [975.4, 971.0, 960.0, 967.1, 961.7],
-              backgroundColor: 'rgba(0, 119, 187, 0.22)',
-              borderColor: COLORS.blue,
-              borderWidth: 1.5,
-              borderRadius: 6,
-              yAxisID: 'y',
-              order: 2
+              label: 'Total Bookings',
+              data: HUB_GEO_DATA.map(h => h.bookings),
+              backgroundColor: '#141416',
+              borderRadius: 8,
+              barPercentage: 0.45,
+              yAxisID: 'y'
             },
             {
               type: 'line',
-              label: 'Cancellation Rate (%)',
-              data: [11.79, 12.03, 12.04, 12.01, 10.88],
-              borderColor: COLORS.orange,
-              backgroundColor: COLORS.orange,
-              borderWidth: 2.5,
-              tension: 0.25,
-              pointRadius: 4,
-              yAxisID: 'y1',
-              order: 1
-            },
-            {
-              type: 'line',
-              label: 'Incomplete Rate (%)',
-              data: [6.12, 6.18, 6.04, 5.91, 5.41],
-              borderColor: COLORS.red,
-              backgroundColor: COLORS.red,
-              borderWidth: 2.5,
-              tension: 0.25,
-              pointRadius: 4,
-              yAxisID: 'y1',
-              order: 1
+              label: 'Total Failure Rate (%)',
+              data: HUB_GEO_DATA.map(h => h.failPct),
+              borderColor: '#EAB308',
+              backgroundColor: '#F9C935',
+              borderWidth: 3,
+              pointRadius: 6,
+              pointBackgroundColor: '#F9C935',
+              pointBorderColor: '#141416',
+              pointBorderWidth: 2,
+              yAxisID: 'y1'
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (!elements.length) return;
+            const clickedCity = HUB_GEO_DATA[elements[0].index].name;
+            const citySelect = document.getElementById('filterCity');
+            citySelect.value = citySelect.value === clickedCity ? 'ALL' : clickedCity;
+            refreshAll();
+          },
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, usePointStyle: true } }
+            legend: { position: 'bottom', labels: { boxWidth: 12 } }
           },
           scales: {
-            y: {
-              beginAtZero: true,
-              max: 1200,
-              title: { display: true, text: 'Bookings / Day' },
-              grid: { color: '#F1F5F9' }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, max: 7500, title: { display: true, text: 'Bookings' }, grid: { color: 'rgba(113,113,122,0.12)' } },
+            y1: { beginAtZero: false, min: 15, max: 20, position: 'right', title: { display: true, text: 'Failure %' }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      // Page 1 Stacked Bar Chart (Rapido Charcoal Black + Striped Electric Yellow Bars)
+      const wCtx = document.getElementById('chartWeeklyStacked').getContext('2d');
+      const yellowStripe = createDiagonalPattern(wCtx, '#F9C935', '#FDE047');
+
+      charts.weeklyStacked = new Chart(wCtx, {
+        type: 'bar',
+        data: {
+          labels: ['W1 (7d)', 'W2 (7d)', 'W3 (7d)', 'W4 (7d)', 'W5 (3d)'],
+          datasets: [
+            {
+              label: 'Completed',
+              data: [5605, 5559, 5505, 5557, 2415],
+              backgroundColor: '#141416',
+              borderRadius: 8,
+              borderSkipped: false,
+              barPercentage: 0.56
             },
-            y1: {
-              beginAtZero: true,
-              max: 18,
-              position: 'right',
-              title: { display: true, text: 'Failure Rate (%)' },
-              grid: { drawOnChartArea: false }
+            {
+              label: 'Cancelled + Incomplete',
+              data: [1223, 1238, 1215, 1213, 470],
+              backgroundColor: yellowStripe,
+              borderRadius: 8,
+              borderSkipped: false,
+              barPercentage: 0.56
             }
-          }
-        }
-      });
-
-      // Page 1 Chart 2: Outcome & Actor Attribution
-      charts.actorAttribution = new Chart(document.getElementById('chartActorAttribution'), {
-        type: 'doughnut',
-        data: {
-          labels: ['Completed (82.14%)', 'Customer Cancel (7.04%)', 'Driver Cancel (4.82%)', 'Incomplete Trip (6.00%)'],
-          datasets: [{
-            data: [24641, 2113, 1446, 1800],
-            backgroundColor: [COLORS.teal, COLORS.orange, COLORS.blue, COLORS.red],
-            borderWidth: 2,
-            borderColor: '#FFFFFF'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '62%',
-          plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12 } }
-          }
-        }
-      });
-
-      // Page 1 Chart 3: Vehicle Mode Split
-      charts.vehicleSplit = new Chart(document.getElementById('chartVehicleSplit'), {
-        type: 'bar',
-        data: {
-          labels: ['Bike (n = 21,001)', 'Auto (n = 8,999)'],
-          datasets: [
-            { label: 'Customer Cancel %', data: [6.99, 7.17], backgroundColor: COLORS.orange, borderRadius: 5 },
-            { label: 'Driver Cancel %', data: [4.89, 4.67], backgroundColor: COLORS.blue, borderRadius: 5 },
-            { label: 'Incomplete Trip %', data: [5.87, 6.31], backgroundColor: COLORS.red, borderRadius: 5 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+          plugins: { legend: { display: false } },
           scales: {
-            y: { beginAtZero: true, max: 10, title: { display: true, text: '% of Vehicle Bookings' }, grid: { color: '#F1F5F9' } }
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(113,113,122,0.12)' } }
           }
         }
       });
 
-      // Page 2 Chart 1: Pickup Hubs Stacked Failure
-      charts.pickupHubs = new Chart(document.getElementById('chartPickupHubs'), {
+      // Page 2 Hubs Chart
+      charts.hubsFinexy = new Chart(document.getElementById('chartHubsFinexy'), {
         type: 'bar',
         data: {
-          labels: ['Pune (18.27%)', 'Hyderabad (17.99%)', 'Delhi (17.83%)', 'Chennai (17.81%)', 'Bengaluru (17.42%)'],
+          labels: ['Pune', 'Hyderabad', 'Delhi', 'Chennai', 'Bengaluru'],
           datasets: [
-            { label: 'Customer Cancel %', data: [7.05, 6.97, 6.88, 7.14, 7.19], backgroundColor: COLORS.orange },
-            { label: 'Driver Cancel %', data: [4.74, 5.14, 4.94, 4.64, 4.64], backgroundColor: COLORS.blue },
-            { label: 'Incomplete %', data: [6.49, 5.88, 6.01, 6.04, 5.60], backgroundColor: COLORS.red }
+            { label: 'Customer Cancel %', data: [7.05, 6.97, 6.88, 7.14, 7.19], backgroundColor: '#F9C935', borderRadius: 4 },
+            { label: 'Driver Cancel %', data: [4.74, 5.14, 4.94, 4.64, 4.64], backgroundColor: '#141416', borderRadius: 4 },
+            { label: 'Incomplete %', data: [6.49, 5.88, 6.01, 6.04, 5.60], backgroundColor: '#9CA3AF', borderRadius: 4 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
           scales: {
-            x: { stacked: true },
-            y: { stacked: true, beginAtZero: true, max: 22, title: { display: true, text: 'Total Failure Rate (%)' }, grid: { color: '#F1F5F9' } }
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, max: 22, grid: { color: 'rgba(113,113,122,0.12)' } }
           }
         }
       });
 
-      // Page 2 Chart 2: Incomplete Reasons Horizontal Bar
-      charts.incompleteReasons = new Chart(document.getElementById('chartIncompleteReasons'), {
+      // Page 2 Incomplete Reasons Horizontal Bar
+      charts.incompleteFinexy = new Chart(document.getElementById('chartIncompleteFinexy'), {
         type: 'bar',
         data: {
-          labels: [
-            'Network issue (380 · ₹53.6K)',
-            'Customer cancelled early (367 · ₹50.0K)',
-            'Driver delayed (362 · ₹51.9K)',
-            'Customer not found (356 · ₹49.5K)',
-            'Weather issue (335 · ₹46.9K)'
-          ],
+          labels: ['Network issue', 'Customer cancelled early', 'Driver delayed', 'Customer not found', 'Weather issue'],
           datasets: [{
-            label: 'Incomplete Trips',
             data: [380, 367, 362, 356, 335],
-            backgroundColor: [COLORS.blue, COLORS.slate, COLORS.blue, COLORS.blue, COLORS.slate],
-            borderRadius: 6
+            backgroundColor: ['#F9C935', '#141416', '#F9C935', '#F9C935', '#71717A'],
+            borderRadius: 8,
+            barPercentage: 0.6
           }]
         },
         options: {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                afterLabel: (ctx) => ctx.dataIndex !== 1 && ctx.dataIndex !== 4 ? 'Controllable Operational Target' : 'External / Rider-Initiated'
-              }
-            }
-          },
+          plugins: { legend: { display: false } },
           scales: {
-            x: { beginAtZero: true, max: 430, title: { display: true, text: 'Trip Count (Blue = Controllable Ops Target)' }, grid: { color: '#F1F5F9' } }
+            x: { beginAtZero: true, max: 420, grid: { color: 'rgba(113,113,122,0.12)' } },
+            y: { grid: { display: false } }
           }
         }
       });
 
-      // Page 2 Chart 3: Payment Channels
-      charts.paymentChannels = new Chart(document.getElementById('chartPaymentChannels'), {
+      // Page 2 Payment Channels
+      charts.paymentsFinexy = new Chart(document.getElementById('chartPaymentsFinexy'), {
         type: 'bar',
         data: {
           labels: ['UPI (49.9%)', 'Wallet (25.0%)', 'Cash (19.8%)', 'Card (5.4%)'],
           datasets: [
-            { label: 'Cancellation Rate (%)', data: [11.96, 12.29, 11.00, 12.21], backgroundColor: COLORS.orange, borderRadius: 5 },
-            { label: 'Incomplete Rate (%)', data: [5.93, 6.12, 6.08, 5.82], backgroundColor: COLORS.red, borderRadius: 5 }
+            { label: 'Cancel %', data: [11.96, 12.29, 11.00, 12.21], backgroundColor: '#F9C935', borderRadius: 6 },
+            { label: 'Incomplete %', data: [5.93, 6.12, 6.08, 5.82], backgroundColor: '#141416', borderRadius: 6 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
           scales: {
-            y: { beginAtZero: true, max: 16, title: { display: true, text: 'Failure Rate (%)' }, grid: { color: '#F1F5F9' } }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, max: 15, grid: { color: 'rgba(113,113,122,0.12)' } }
           }
         }
       });
 
-      // Page 2 Chart 4: Intraday Time Buckets
-      charts.intradayBuckets = new Chart(document.getElementById('chartIntradayBuckets'), {
+      // Page 2 Dayparts
+      charts.daypartsFinexy = new Chart(document.getElementById('chartDaypartsFinexy'), {
         type: 'line',
         data: {
-          labels: ['Morning Peak\n(06–10)', 'Midday\n(11–16)', 'Evening Peak\n(17–21)', 'Night\n(22–23)', 'Late Night\n(00–05)'],
+          labels: ['Morning (06-10)', 'Midday (11-16)', 'Evening (17-21)', 'Night (22-23)', 'Late Night (00-05)'],
           datasets: [
             {
-              label: 'Total Failure Rate (%)',
+              label: 'Total Failure %',
               data: [17.93, 17.75, 18.03, 17.55, 17.88],
-              borderColor: COLORS.blue,
-              backgroundColor: 'rgba(0,119,187,0.12)',
+              borderColor: '#EAB308',
+              backgroundColor: 'rgba(249, 201, 53, 0.22)',
               fill: true,
               borderWidth: 2.5,
               tension: 0.3,
-              pointRadius: 4
+              pointRadius: 4,
+              pointBackgroundColor: '#141416'
             },
             {
-              label: 'Driver Cancel (%)',
+              label: 'Driver Cancel %',
               data: [4.83, 4.64, 5.12, 4.98, 4.69],
-              borderColor: COLORS.orange,
-              borderWidth: 2,
+              borderColor: '#141416',
               borderDash: [4, 4],
+              borderWidth: 2,
               tension: 0.3,
               pointRadius: 3
             }
@@ -1119,94 +1319,52 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
           scales: {
-            y: { beginAtZero: true, max: 22, title: { display: true, text: 'Rate (%)' }, grid: { color: '#F1F5F9' } }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, max: 22, grid: { color: 'rgba(113,113,122,0.12)' } }
           }
         }
       });
 
-      // Page 3 Chart 1: GMV Breakdown & Recovery Upside
-      charts.gmvBreakdown = new Chart(document.getElementById('chartGmvBreakdown'), {
-        type: 'bar',
-        data: {
-          labels: ['Realized\nGMV', 'Customer\nCancel Loss', 'Incomplete\nTrip Loss', 'Driver\nCancel Loss', 'Recoverable\nUpside (Mo)'],
-          datasets: [{
-            label: 'GMV (INR Lakhs)',
-            data: [34.47, 2.96, 2.52, 2.02, 1.26],
-            backgroundColor: [COLORS.teal, COLORS.orange, COLORS.red, COLORS.slate, COLORS.blue],
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { beginAtZero: true, max: 40, title: { display: true, text: 'INR Lakhs (₹)' }, grid: { color: '#F1F5F9' } }
-          }
-        }
-      });
-
-      // Page 3 Chart 2: Pareto Cohort Curve
-      charts.paretoCohort = new Chart(document.getElementById('chartParetoCohort'), {
+      // Page 3 Pareto Curve
+      charts.paretoFinexy = new Chart(document.getElementById('chartParetoFinexy'), {
         type: 'line',
         data: {
           labels: ['0%', '10%', '20%', '40%', '60%', '80%', '100%'],
           datasets: [
-            {
-              label: 'Customers (n=8,676 · Top 20% = 92.2%)',
-              data: [0, 51.16, 92.24, 100, 100, 100, 100],
-              borderColor: COLORS.orange,
-              borderWidth: 2.5,
-              tension: 0.25,
-              pointRadius: 4
-            },
-            {
-              label: 'Drivers (n=900 · Top 20% = 43.9%)',
-              data: [0, 25.59, 43.85, 70.1, 88.5, 98.8, 100],
-              borderColor: COLORS.blue,
-              borderWidth: 2.5,
-              tension: 0.25,
-              pointRadius: 4
-            },
-            {
-              label: 'Uniform Equality Baseline',
-              data: [0, 10, 20, 40, 60, 80, 100],
-              borderColor: COLORS.lightSlate,
-              borderDash: [5, 5],
-              borderWidth: 1.5,
-              pointRadius: 0
-            }
+            { label: 'Customers (Top 20% = 92.2%)', data: [0, 51.16, 92.24, 100, 100, 100, 100], borderColor: '#EAB308', pointBackgroundColor: '#141416', borderWidth: 2.5, tension: 0.25 },
+            { label: 'Drivers (Top 20% = 43.9%)', data: [0, 25.59, 43.85, 70.1, 88.5, 98.8, 100], borderColor: '#141416', borderWidth: 2.5, tension: 0.25 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
           scales: {
-            x: { title: { display: true, text: 'Cumulative % of Cohort Population' }, grid: { color: '#F1F5F9' } },
-            y: { beginAtZero: true, max: 105, title: { display: true, text: 'Cumulative % of Cancellations' }, grid: { color: '#F1F5F9' } }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, max: 105, grid: { color: 'rgba(113,113,122,0.12)' } }
           }
         }
       });
 
-      // Page 3 Chart 3: Fare per KM by Distance Band
-      charts.farePerKm = new Chart(document.getElementById('chartFarePerKm'), {
+      // Page 3 Fare per KM
+      charts.fpkFinexy = new Chart(document.getElementById('chartFpkFinexy'), {
         type: 'bar',
         data: {
           labels: ['0–2 km', '2–5 km', '5–10 km', '10–15 km', '15+ km'],
           datasets: [
-            { label: 'Bike Median ₹/km', data: [78.57, 40.95, 18.47, 11.40, 7.07], backgroundColor: COLORS.blue, borderRadius: 5 },
-            { label: 'Auto Median ₹/km', data: [78.87, 37.79, 18.55, 10.90, 6.84], backgroundColor: COLORS.orange, borderRadius: 5 }
+            { label: 'Bike Median ₹/km', data: [78.57, 40.95, 18.47, 11.40, 7.07], backgroundColor: '#141416', borderRadius: 6 },
+            { label: 'Auto Median ₹/km', data: [78.87, 37.79, 18.55, 10.90, 6.84], backgroundColor: '#F9C935', borderRadius: 6 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
           scales: {
-            y: { beginAtZero: true, max: 90, title: { display: true, text: 'Median Fare / KM (₹)' }, grid: { color: '#F1F5F9' } }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, max: 90, grid: { color: 'rgba(113,113,122,0.12)' } }
           }
         }
       });
@@ -1215,20 +1373,37 @@
     window.addEventListener('DOMContentLoaded', () => {
       initCharts();
 
-      document.querySelectorAll('.page-tab').forEach(btn => {
+      document.querySelectorAll('.nav-item-btn, .top-pill-tab').forEach(btn => {
         btn.addEventListener('click', () => switchPage(btn.dataset.page));
       });
 
-      document.getElementById('filterVehicle').addEventListener('change', applyAllFilters);
-      document.getElementById('filterCity').addEventListener('change', applyAllFilters);
+      document.getElementById('filterVehicle').addEventListener('change', refreshAll);
+      document.getElementById('filterCity').addEventListener('change', refreshAll);
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
         document.getElementById('filterVehicle').value = 'ALL';
         document.getElementById('filterCity').value = 'ALL';
-        applyAllFilters();
+        refreshAll();
       });
 
-      document.querySelectorAll('.scen-btn').forEach(btn => {
-        btn.addEventListener('click', () => updateRecoverySimulator(Number(btn.dataset.scenario)));
+      document.querySelectorAll('.scen-pill').forEach(btn => {
+        btn.addEventListener('click', () => updateScenario(Number(btn.dataset.scen)));
+      });
+
+      // Audit box toggle
+      const auditBox = document.getElementById('auditConstraintsBox');
+      document.getElementById('toggleAuditBtn').addEventListener('click', () => auditBox.classList.toggle('hidden'));
+      document.getElementById('mobileAuditBtn').addEventListener('click', () => auditBox.classList.toggle('hidden'));
+      document.getElementById('closeAuditBtn').addEventListener('click', () => auditBox.classList.add('hidden'));
+
+      // Light / Dark Mode Switchers (Sidebar pill rail)
+      document.getElementById('darkModeBtn').addEventListener('click', () => {
+        document.body.classList.add('dark-theme');
+      });
+      document.getElementById('lightModeBtn').addEventListener('click', () => {
+        document.body.classList.remove('dark-theme');
+      });
+      document.getElementById('mobileThemeBtn').addEventListener('click', () => {
+        document.body.classList.toggle('dark-theme');
       });
     });
   </script>
