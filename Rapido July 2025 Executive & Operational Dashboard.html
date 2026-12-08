@@ -120,6 +120,9 @@
           <button id="resetFiltersBtn" type="button" class="text-xs font-semibold text-[#0077BB] hover:text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg px-3 py-1.5 transition">
             Reset
           </button>
+          <span id="activeSliceBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+            Slice: All Vehicles · All Hubs (n = 30,000)
+          </span>
         </div>
       </div>
 
@@ -349,7 +352,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="card-surface p-5 border-l-4 border-l-[#0077BB]">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mean Vehicle TAT (V_TAT)</span>
-          <div class="text-3xl font-extrabold text-slate-900 mt-2">16.96 min</div>
+          <div id="p2-kpi-vtat" class="text-3xl font-extrabold text-slate-900 mt-2">16.96 min</div>
           <div class="mt-2 flex items-center justify-between text-xs">
             <span class="text-slate-600">Median: 17.0m · P90: 27.0m</span>
             <span class="font-semibold text-slate-500">Flat across outcomes</span>
@@ -358,7 +361,7 @@
 
         <div class="card-surface p-5 border-l-4 border-l-[#EE7733]">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mean Customer TAT (C_TAT)</span>
-          <div class="text-3xl font-extrabold text-slate-900 mt-2">22.04 min</div>
+          <div id="p2-kpi-ctat" class="text-3xl font-extrabold text-slate-900 mt-2">22.04 min</div>
           <div class="mt-2 flex items-center justify-between text-xs">
             <span class="text-slate-600">Median: 22.0m · P90: 36.0m</span>
             <span class="font-semibold text-[#EE7733]">Long wait tail</span>
@@ -366,19 +369,19 @@
         </div>
 
         <div class="card-surface p-5 border-l-4 border-l-[#CC3311]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Top Hub Failure Rate</span>
-          <div class="text-3xl font-extrabold text-slate-900 mt-2">18.27%</div>
+          <span id="p2-kpi-hub-label" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Top Hub Failure Rate</span>
+          <div id="p2-kpi-hub-rate" class="text-3xl font-extrabold text-slate-900 mt-2">18.27%</div>
           <div class="mt-2 flex items-center justify-between text-xs">
-            <span class="text-slate-600">Pune (vs. 17.42% Bengaluru)</span>
+            <span id="p2-kpi-hub-sub" class="text-slate-600">Pune (vs. 17.42% Bengaluru)</span>
             <span class="font-semibold text-slate-600">0.85 pp city spread</span>
           </div>
         </div>
 
         <div class="card-surface p-5 border-l-4 border-l-[#009988]">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Preventable Incomplete Share</span>
-          <div class="text-3xl font-extrabold text-slate-900 mt-2">61.00%</div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Preventable Incomplete</span>
+          <div id="p2-kpi-prev-count" class="text-3xl font-extrabold text-slate-900 mt-2">1,098 trips</div>
           <div class="mt-2 flex items-center justify-between text-xs">
-            <span class="text-slate-600">1,098 of 1,800 incomplete</span>
+            <span id="p2-kpi-prev-sub" class="text-slate-600">61.0% of 1,800 incomplete</span>
             <span class="font-semibold text-[#009988]">Network + Delay + No-Show</span>
           </div>
         </div>
@@ -451,7 +454,7 @@
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-[#0077BB]">Interactive GMV Recovery Simulator</span>
           <p class="text-xs text-slate-600 mt-0.5">
-            Addressable Operational GMV Pool = <strong>₹504,923.09/mo</strong> (100% Driver Cancels + Preventable Incomplete Trips + 50% Customer Cancels)
+            Addressable Operational GMV Pool (Filtered) = <strong id="p3-addressable-pool">₹504,923.09/mo</strong> (100% Driver Cancels + Preventable Incomplete + 50% Customer Cancels)
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -471,19 +474,19 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="card-surface p-5 border-l-4 border-l-[#009988]">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Realized Completed GMV</span>
-          <div class="text-3xl font-extrabold text-slate-900 mt-2">₹34.47L</div>
+          <div id="p3-kpi-realized-gmv" class="text-3xl font-extrabold text-slate-900 mt-2">₹34.47L</div>
           <div class="mt-2 flex items-center justify-between text-xs">
-            <span class="text-slate-600">₹3,447,119.61 (82.13%)</span>
-            <span class="font-semibold text-[#009988]">Avg ₹139.89/ride</span>
+            <span id="p3-kpi-realized-exact" class="text-slate-600">₹3,447,119.61 (82.13%)</span>
+            <span id="p3-kpi-avg-fare" class="font-semibold text-[#009988]">Avg ₹139.89/ride</span>
           </div>
         </div>
 
         <div class="card-surface p-5 border-l-4 border-l-[#CC3311]">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Lost GMV (Leakage)</span>
-          <div class="text-3xl font-extrabold text-slate-900 mt-2">₹7.50L</div>
+          <div id="p3-kpi-lost-gmv" class="text-3xl font-extrabold text-slate-900 mt-2">₹7.50L</div>
           <div class="mt-2 flex items-center justify-between text-xs">
-            <span class="text-slate-600">₹750,068.94 (17.87%)</span>
-            <span class="font-semibold text-[#CC3311]">₹90.0L/yr run-rate</span>
+            <span id="p3-kpi-lost-exact" class="text-slate-600">₹750,068.94 (17.87%)</span>
+            <span id="p3-kpi-lost-annual" class="font-semibold text-[#CC3311]">₹90.0L/yr run-rate</span>
           </div>
         </div>
 
@@ -498,9 +501,9 @@
 
         <div class="card-surface p-5 border-l-4 border-l-[#EE7733]">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Core Median Fare / KM</span>
-          <div class="text-3xl font-extrabold text-slate-900 mt-2">₹10.20</div>
+          <div id="p3-kpi-fpk" class="text-3xl font-extrabold text-slate-900 mt-2">₹10.20</div>
           <div class="mt-2 flex items-center justify-between text-xs">
-            <span class="text-slate-600">Bike ₹10.25 · Auto ₹10.06</span>
+            <span id="p3-kpi-fpk-sub" class="text-slate-600">Bike ₹10.25 · Auto ₹10.06</span>
             <span class="font-semibold text-slate-600">95.1% non-outlier</span>
           </div>
         </div>
@@ -625,14 +628,14 @@
   <script>
     // Exact pre-aggregated slices from rapido_july2025_cleaned.csv.gz (n = 30,000)
     const DATASET_SLICES = {
-      ALL_ALL: { total: 30000, completed: 24641, custCancel: 2113, drvCancel: 1446, incomplete: 1800 },
-      Bike_ALL: { total: 21001, completed: 17275, custCancel: 1468, drvCancel: 1027, incomplete: 1231 },
-      Auto_ALL: { total: 8999, completed: 7366, custCancel: 645, drvCancel: 419, incomplete: 569 },
-      ALL_Pune: { total: 5890, completed: 4814, custCancel: 415, drvCancel: 279, incomplete: 382 },
-      ALL_Hyderabad: { total: 6052, completed: 4963, custCancel: 422, drvCancel: 311, incomplete: 356 },
-      ALL_Delhi: { total: 6092, completed: 5006, custCancel: 419, drvCancel: 301, incomplete: 366 },
-      ALL_Chennai: { total: 5928, completed: 4872, custCancel: 423, drvCancel: 275, incomplete: 358 },
-      ALL_Bengaluru: { total: 6038, completed: 4986, custCancel: 434, drvCancel: 280, incomplete: 338 }
+      ALL_ALL: { total: 30000, completed: 24641, custCancel: 2113, drvCancel: 1446, incomplete: 1800, avgFare: 139.91, vTat: 16.96, cTat: 22.04 },
+      Bike_ALL: { total: 21001, completed: 17275, custCancel: 1468, drvCancel: 1027, incomplete: 1231, avgFare: 140.62, vTat: 16.95, cTat: 22.01 },
+      Auto_ALL: { total: 8999, completed: 7366, custCancel: 645, drvCancel: 419, incomplete: 569, avgFare: 138.25, vTat: 16.99, cTat: 22.11 },
+      ALL_Pune: { total: 5890, completed: 4814, custCancel: 415, drvCancel: 279, incomplete: 382, avgFare: 139.85, vTat: 16.92, cTat: 22.08 },
+      ALL_Hyderabad: { total: 6052, completed: 4963, custCancel: 422, drvCancel: 311, incomplete: 356, avgFare: 140.12, vTat: 17.06, cTat: 21.98 },
+      ALL_Delhi: { total: 6092, completed: 5006, custCancel: 419, drvCancel: 301, incomplete: 366, avgFare: 139.74, vTat: 16.92, cTat: 22.05 },
+      ALL_Chennai: { total: 5928, completed: 4872, custCancel: 423, drvCancel: 275, incomplete: 358, avgFare: 139.90, vTat: 16.76, cTat: 21.95 },
+      ALL_Bengaluru: { total: 6038, completed: 4986, custCancel: 434, drvCancel: 280, incomplete: 338, avgFare: 139.95, vTat: 17.10, cTat: 22.14 }
     };
 
     const CITY_SHARES = {
@@ -642,6 +645,11 @@
       Chennai: 5928 / 30000,
       Bengaluru: 6038 / 30000
     };
+
+    const WEEKLY_BASE_DAILY = [975.4, 971.0, 960.0, 967.1, 961.7];
+    const WEEKLY_BASE_CANCEL = [11.79, 12.03, 12.04, 12.01, 10.88];
+    const WEEKLY_BASE_INC = [6.12, 6.18, 6.04, 5.91, 5.41];
+    const INCOMPLETE_SHARES = [380 / 1800, 367 / 1800, 362 / 1800, 356 / 1800, 335 / 1800];
 
     const COLORS = {
       blue: '#0077BB',
@@ -660,7 +668,7 @@
       const city = document.getElementById('filterCity').value;
       const key = `${veh}_${city}`;
       if (DATASET_SLICES[key]) {
-        return DATASET_SLICES[key];
+        return { ...DATASET_SLICES[key], veh, city };
       }
       // Proportional cross-filter estimate when both Vehicle and City are selected
       const vehBase = DATASET_SLICES[`${veh}_ALL`];
@@ -671,17 +679,39 @@
       const drvCancel = Math.round(total * (cityBase.drvCancel / cityBase.total) * (vehBase.drvCancel / vehBase.total) / (1446 / 30000));
       const incomplete = Math.round(total * (cityBase.incomplete / cityBase.total) * (vehBase.incomplete / vehBase.total) / (1800 / 30000));
       const completed = total - custCancel - drvCancel - incomplete;
-      return { total, completed, custCancel, drvCancel, incomplete };
+      return {
+        total,
+        completed,
+        custCancel,
+        drvCancel,
+        incomplete,
+        avgFare: vehBase.avgFare,
+        vTat: cityBase.vTat,
+        cTat: cityBase.cTat,
+        veh,
+        city
+      };
     }
 
-    function updatePage1KPIs() {
+    function applyAllFilters() {
       const m = getFilteredMetrics();
+      const scale = m.total / 30000;
       const totalCancel = m.custCancel + m.drvCancel;
       const compRate = ((m.completed / m.total) * 100).toFixed(2);
       const cancelRate = ((totalCancel / m.total) * 100).toFixed(2);
       const incRate = ((m.incomplete / m.total) * 100).toFixed(2);
       const dailyRate = (m.total / 31).toFixed(1);
 
+      // Update Active Filter Badge
+      const vehLabel = m.veh === 'ALL' ? 'All Vehicles' : m.veh;
+      const cityLabel = m.city === 'ALL' ? 'All Hubs' : m.city;
+      const badge = document.getElementById('activeSliceBadge');
+      badge.textContent = `Slice: ${vehLabel} · ${cityLabel} (n = ${m.total.toLocaleString()})`;
+      badge.className = (m.veh !== 'ALL' || m.city !== 'ALL')
+        ? 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-[#0077BB] border border-sky-300'
+        : 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+
+      // --- PAGE 1 KPIs & CHARTS ---
       document.getElementById('p1-kpi-comp-rate').textContent = `${compRate}%`;
       document.getElementById('p1-kpi-comp-count').textContent = `${m.completed.toLocaleString()} completed rides`;
       document.getElementById('p1-kpi-cancel-rate').textContent = `${cancelRate}%`;
@@ -691,15 +721,138 @@
       document.getElementById('p1-kpi-daily-rate').textContent = `${dailyRate} / day`;
       document.getElementById('p1-kpi-total-count').textContent = `${m.total.toLocaleString()} total bookings`;
 
+      if (charts.weeklyTrend) {
+        const cancelRatio = (totalCancel / m.total) / (3559 / 30000);
+        const incRatio = (m.incomplete / m.total) / (1800 / 30000);
+        charts.weeklyTrend.data.datasets[0].data = WEEKLY_BASE_DAILY.map(v => Number((v * scale).toFixed(1)));
+        charts.weeklyTrend.data.datasets[1].data = WEEKLY_BASE_CANCEL.map(v => Number((v * cancelRatio).toFixed(2)));
+        charts.weeklyTrend.data.datasets[2].data = WEEKLY_BASE_INC.map(v => Number((v * incRatio).toFixed(2)));
+        charts.weeklyTrend.options.scales.y.max = Math.max(150, Math.ceil((1200 * scale) / 50) * 50);
+        charts.weeklyTrend.update();
+      }
+
       if (charts.actorAttribution) {
+        charts.actorAttribution.data.labels = [
+          `Completed (${compRate}%)`,
+          `Customer Cancel (${((m.custCancel / m.total) * 100).toFixed(2)}%)`,
+          `Driver Cancel (${((m.drvCancel / m.total) * 100).toFixed(2)}%)`,
+          `Incomplete Trip (${incRate}%)`
+        ];
         charts.actorAttribution.data.datasets[0].data = [m.completed, m.custCancel, m.drvCancel, m.incomplete];
         charts.actorAttribution.update();
       }
+
+      if (charts.vehicleSplit) {
+        const bikeAlpha = m.veh === 'Auto' ? 0.25 : 1.0;
+        const autoAlpha = m.veh === 'Bike' ? 0.25 : 1.0;
+        charts.vehicleSplit.data.datasets[0].backgroundColor = [`rgba(238,119,51,${bikeAlpha})`, `rgba(238,119,51,${autoAlpha})`];
+        charts.vehicleSplit.data.datasets[1].backgroundColor = [`rgba(0,119,187,${bikeAlpha})`, `rgba(0,119,187,${autoAlpha})`];
+        charts.vehicleSplit.data.datasets[2].backgroundColor = [`rgba(204,51,17,${bikeAlpha})`, `rgba(204,51,17,${autoAlpha})`];
+        charts.vehicleSplit.update();
+      }
+
+      // --- PAGE 2 KPIs & CHARTS ---
+      document.getElementById('p2-kpi-vtat').textContent = `${m.vTat.toFixed(2)} min`;
+      document.getElementById('p2-kpi-ctat').textContent = `${m.cTat.toFixed(2)} min`;
+      const prevIncCount = Math.round(m.incomplete * 0.61);
+      document.getElementById('p2-kpi-prev-count').textContent = `${prevIncCount.toLocaleString()} trips`;
+      document.getElementById('p2-kpi-prev-sub').textContent = `61.0% of ${m.incomplete.toLocaleString()} incomplete`;
+
+      if (m.city !== 'ALL') {
+        const hubFail = (((totalCancel + m.incomplete) / m.total) * 100).toFixed(2);
+        document.getElementById('p2-kpi-hub-label').textContent = `${m.city} Failure Rate`;
+        document.getElementById('p2-kpi-hub-rate').textContent = `${hubFail}%`;
+        document.getElementById('p2-kpi-hub-sub').textContent = `Selected hub (${m.total.toLocaleString()} trips)`;
+      } else {
+        document.getElementById('p2-kpi-hub-label').textContent = 'Top Hub Failure Rate';
+        document.getElementById('p2-kpi-hub-rate').textContent = '18.27%';
+        document.getElementById('p2-kpi-hub-sub').textContent = 'Pune (vs. 17.42% Bengaluru)';
+      }
+
+      if (charts.pickupHubs) {
+        const cities = ['Pune', 'Hyderabad', 'Delhi', 'Chennai', 'Bengaluru'];
+        charts.pickupHubs.data.datasets[0].backgroundColor = cities.map(c => (m.city === 'ALL' || m.city === c) ? COLORS.orange : 'rgba(238,119,51,0.22)');
+        charts.pickupHubs.data.datasets[1].backgroundColor = cities.map(c => (m.city === 'ALL' || m.city === c) ? COLORS.blue : 'rgba(0,119,187,0.22)');
+        charts.pickupHubs.data.datasets[2].backgroundColor = cities.map(c => (m.city === 'ALL' || m.city === c) ? COLORS.red : 'rgba(204,51,17,0.22)');
+        charts.pickupHubs.update();
+      }
+
+      if (charts.incompleteReasons) {
+        const incCounts = INCOMPLETE_SHARES.map(s => Math.round(m.incomplete * s));
+        charts.incompleteReasons.data.labels = [
+          `Network issue (${incCounts[0]} · ₹${((incCounts[0] * m.avgFare) / 1000).toFixed(1)}K)`,
+          `Customer cancelled early (${incCounts[1]} · ₹${((incCounts[1] * m.avgFare) / 1000).toFixed(1)}K)`,
+          `Driver delayed (${incCounts[2]} · ₹${((incCounts[2] * m.avgFare) / 1000).toFixed(1)}K)`,
+          `Customer not found (${incCounts[3]} · ₹${((incCounts[3] * m.avgFare) / 1000).toFixed(1)}K)`,
+          `Weather issue (${incCounts[4]} · ₹${((incCounts[4] * m.avgFare) / 1000).toFixed(1)}K)`
+        ];
+        charts.incompleteReasons.data.datasets[0].data = incCounts;
+        charts.incompleteReasons.options.scales.x.max = Math.max(50, Math.ceil((Math.max(...incCounts) * 1.15) / 10) * 10);
+        charts.incompleteReasons.update();
+      }
+
+      // --- PAGE 3 GMV & UNIT ECONOMICS ---
+      const realizedGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 3447119.61 : m.completed * m.avgFare;
+      const custCancelGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 296453.85 : m.custCancel * m.avgFare;
+      const drvCancelGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 201709.43 : m.drvCancel * m.avgFare;
+      const incGmv = (m.veh === 'ALL' && m.city === 'ALL') ? 251905.66 : m.incomplete * m.avgFare;
+      const totalLostGmv = custCancelGmv + drvCancelGmv + incGmv;
+      const addressablePool = (m.veh === 'ALL' && m.city === 'ALL')
+        ? 504923.09
+        : drvCancelGmv + (incGmv * 0.61) + (custCancelGmv * 0.50);
+
+      document.getElementById('p3-kpi-realized-gmv').textContent = `₹${(realizedGmv / 1e5).toFixed(2)}L`;
+      document.getElementById('p3-kpi-realized-exact').textContent = `₹${realizedGmv.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${compRate}%)`;
+      document.getElementById('p3-kpi-avg-fare').textContent = `Avg ₹${m.avgFare.toFixed(2)}/ride`;
+
+      document.getElementById('p3-kpi-lost-gmv').textContent = `₹${(totalLostGmv / 1e5).toFixed(2)}L`;
+      document.getElementById('p3-kpi-lost-exact').textContent = `₹${totalLostGmv.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('p3-kpi-lost-annual').textContent = `₹${((totalLostGmv * 12) / 1e5).toFixed(1)}L/yr run-rate`;
+      document.getElementById('p3-addressable-pool').textContent = `₹${addressablePool.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo`;
+
+      if (m.veh === 'Bike') {
+        document.getElementById('p3-kpi-fpk').textContent = '₹10.25';
+        document.getElementById('p3-kpi-fpk-sub').textContent = 'Bike core median (n=19,978)';
+      } else if (m.veh === 'Auto') {
+        document.getElementById('p3-kpi-fpk').textContent = '₹10.06';
+        document.getElementById('p3-kpi-fpk-sub').textContent = 'Auto core median (n=8,565)';
+      } else {
+        document.getElementById('p3-kpi-fpk').textContent = '₹10.20';
+        document.getElementById('p3-kpi-fpk-sub').textContent = 'Bike ₹10.25 · Auto ₹10.06';
+      }
+
+      if (charts.farePerKm) {
+        const bAlpha = m.veh === 'Auto' ? 0.22 : 1.0;
+        const aAlpha = m.veh === 'Bike' ? 0.22 : 1.0;
+        charts.farePerKm.data.datasets[0].backgroundColor = `rgba(0,119,187,${bAlpha})`;
+        charts.farePerKm.data.datasets[1].backgroundColor = `rgba(238,119,51,${aAlpha})`;
+        charts.farePerKm.update();
+      }
+
+      updateRecoverySimulator(currentRecoveryPct, { realizedGmv, custCancelGmv, incGmv, drvCancelGmv, addressablePool });
     }
 
-    function updateRecoverySimulator(pct) {
+    function updateRecoverySimulator(pct, cachedGmv = null) {
       currentRecoveryPct = pct;
-      const addressablePool = 504923.09;
+      let realizedGmv = 3447119.61;
+      let custCancelGmv = 296453.85;
+      let incGmv = 251905.66;
+      let drvCancelGmv = 201709.43;
+      let addressablePool = 504923.09;
+
+      if (cachedGmv) {
+        ({ realizedGmv, custCancelGmv, incGmv, drvCancelGmv, addressablePool } = cachedGmv);
+      } else {
+        const m = getFilteredMetrics();
+        if (!(m.veh === 'ALL' && m.city === 'ALL')) {
+          realizedGmv = m.completed * m.avgFare;
+          custCancelGmv = m.custCancel * m.avgFare;
+          drvCancelGmv = m.drvCancel * m.avgFare;
+          incGmv = m.incomplete * m.avgFare;
+          addressablePool = drvCancelGmv + (incGmv * 0.61) + (custCancelGmv * 0.50);
+        }
+      }
+
       const monthlyRec = addressablePool * (pct / 100);
       const annualRec = monthlyRec * 12;
 
@@ -716,13 +869,15 @@
       });
 
       if (charts.gmvBreakdown) {
-        charts.gmvBreakdown.data.datasets[0].data = [
-          34.47,
-          2.96,
-          2.52,
-          2.02,
+        const vals = [
+          Number((realizedGmv / 1e5).toFixed(2)),
+          Number((custCancelGmv / 1e5).toFixed(2)),
+          Number((incGmv / 1e5).toFixed(2)),
+          Number((drvCancelGmv / 1e5).toFixed(2)),
           Number((monthlyRec / 1e5).toFixed(2))
         ];
+        charts.gmvBreakdown.data.datasets[0].data = vals;
+        charts.gmvBreakdown.options.scales.y.max = Math.max(5, Math.ceil((Math.max(...vals) * 1.15) / 5) * 5);
         charts.gmvBreakdown.update();
       }
     }
@@ -1064,12 +1219,12 @@
         btn.addEventListener('click', () => switchPage(btn.dataset.page));
       });
 
-      document.getElementById('filterVehicle').addEventListener('change', updatePage1KPIs);
-      document.getElementById('filterCity').addEventListener('change', updatePage1KPIs);
+      document.getElementById('filterVehicle').addEventListener('change', applyAllFilters);
+      document.getElementById('filterCity').addEventListener('change', applyAllFilters);
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
         document.getElementById('filterVehicle').value = 'ALL';
         document.getElementById('filterCity').value = 'ALL';
-        updatePage1KPIs();
+        applyAllFilters();
       });
 
       document.querySelectorAll('.scen-btn').forEach(btn => {
